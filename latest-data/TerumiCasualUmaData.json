@@ -6460,6 +6460,75 @@
     "legendRaceTrophies": []
   },
   {
+    "charaId": 1043,
+    "charaName": "Shinko Windy",
+    "outfits": [
+      {
+        "cardId": 104301,
+        "cardTitle": "[Wicked Punk]",
+        "dressId": 104301,
+        "dressName": "Wicked Punk",
+        "dressDescription": "Shinko Windy's special outfit."
+      }
+    ],
+    "casualOutfits": [],
+    "songs": [
+      {
+        "musicId": 1009,
+        "title": "UNLIMITED IMPACT",
+        "credits": "Lyrics: Erica Masaki\\nMusic / Arrangement: Takashi Saeki",
+        "description": "A powerful song for those who power through and win the day. Not even a raging storm will stop them.",
+        "isSoloSong": false,
+        "allCharasSong": false,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T15:00:00"
+      },
+      {
+        "musicId": 1001,
+        "title": "Umapyoi Legend",
+        "credits": "Lyrics / Music / Arrangement: Akihiro Honda (Cygames)",
+        "description": "A high-energy song perfect for the URA Finals. Let me hear you shout! Umapyoi! ♪ Umapyoi! ♪",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T15:00:00"
+      },
+      {
+        "musicId": 1006,
+        "title": "Make Debut!",
+        "credits": "Lyrics: Shun Aratame\\nMusic: Shun Aratame\\nArrangement: Shun Aratame, Yuya Hirosawa",
+        "description": "The first song sung by Umamusume after their debut. Echo forth! Fanfare!",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T15:00:00"
+      },
+      {
+        "musicId": 1054,
+        "title": "Ms. Victoria",
+        "credits": "Lyrics: Erica Masaki\\nMusic / Arrangement: Shota Horie",
+        "description": "A passionate song celebrating the racer's hard-earned victory. May her cries be forever etched into history.",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 9,
+        "releasedAt": "2026-07-20T22:00:00"
+      }
+    ],
+    "valentineGifts": [
+      {
+        "giftId": 104301,
+        "giftName": "Shinko Windy's\\nSnappy Candy Fangs",
+        "messageMaleTrainer": "You'd better become a lackey worthy\\nof these fangs!\\n\\n-Windy",
+        "messageFemaleTrainer": "You'd better become a lackey worthy\\nof these fangs!\\n\\n-Windy"
+      }
+    ],
+    "legendRaceTrophies": []
+  },
+  {
     "charaId": 1044,
     "charaName": "Sweep Tosho",
     "outfits": [

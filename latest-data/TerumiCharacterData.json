@@ -5100,6 +5100,74 @@
     ]
   },
   {
+    "charaId": 1043,
+    "charaName": "Shinko Windy",
+    "voiceActor": "Yuuki Takada",
+    "cardId": 104301,
+    "cardTitle": "[Wicked Punk]",
+    "supportCardId": 10066,
+    "startDate": "2026-11-21T22:00:00",
+    "baseSpeed": 121,
+    "baseStamina": 93,
+    "basePower": 131,
+    "baseGuts": 98,
+    "baseWisdom": 107,
+    "talentSpeed": 10,
+    "talentStamina": 0,
+    "talentPower": 10,
+    "talentGuts": 10,
+    "talentWisdom": 0,
+    "aptitudeTurf": "F",
+    "aptitudeDirt": "A",
+    "aptitudeShort": "C",
+    "aptitudeMile": "A",
+    "aptitudeMiddle": "B",
+    "aptitudeLong": "G",
+    "aptitudeRunner": "G",
+    "aptitudeLeader": "A",
+    "aptitudeBetweener": "B",
+    "aptitudeChaser": "F",
+    "birthYear": 1993,
+    "birthMonth": 4,
+    "birthDay": 14,
+    "sex": 1,
+    "height": 1,
+    "bust": 1,
+    "charaCategory": 0,
+    "uraObjectives": 1043,
+    "skillIds": "100431,200162,201052,201072,202281,202282,202341,202343",
+    "potentialSkills": [
+      {
+        "skillId": 200162,
+        "needRank": 0
+      },
+      {
+        "skillId": 202282,
+        "needRank": 0
+      },
+      {
+        "skillId": 202343,
+        "needRank": 0
+      },
+      {
+        "skillId": 201052,
+        "needRank": 2
+      },
+      {
+        "skillId": 202281,
+        "needRank": 3
+      },
+      {
+        "skillId": 201072,
+        "needRank": 4
+      },
+      {
+        "skillId": 202341,
+        "needRank": 5
+      }
+    ]
+  },
+  {
     "charaId": 1044,
     "charaName": "Sweep Tosho",
     "voiceActor": "Shiori Sugiura",

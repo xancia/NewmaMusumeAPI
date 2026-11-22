@@ -8760,6 +8760,30 @@
     "type": 3
   },
   {
+    "id": 10430101,
+    "name": "Ding Dong, Boo!",
+    "description": "A Spark that increases the max values of Speed, Power, and Guts. Gives a skill hint for \"Ding Dong, Boo!\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10430102,
+    "name": "Ding Dong, Boo!",
+    "description": "A Spark that increases the max values of Speed, Power, and Guts. Gives a skill hint for \"Ding Dong, Boo!\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10430103,
+    "name": "Ding Dong, Boo!",
+    "description": "A Spark that increases the max values of Speed, Power, and Guts. Gives a skill hint for \"Ding Dong, Boo!\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
     "id": 10440101,
     "name": "Victory belongs to me—Strelitzia! ☆",
     "description": "A Spark that increases max Speed value and max Power value. Gives a skill hint for \"Victory Belongs to Me—Strelitzia! ☆\".",
