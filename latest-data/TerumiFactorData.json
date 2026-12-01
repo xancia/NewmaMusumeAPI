@@ -6240,6 +6240,78 @@
     "type": 4
   },
   {
+    "id": 2025201,
+    "name": "Break the Mold",
+    "description": "A Spark that gives a skill hint for \"Break the Mold\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025202,
+    "name": "Break the Mold",
+    "description": "A Spark that gives a skill hint for \"Break the Mold\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025203,
+    "name": "Break the Mold",
+    "description": "A Spark that gives a skill hint for \"Break the Mold\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025301,
+    "name": "Graceful Gait",
+    "description": "A Spark that gives a skill hint for \"Graceful Gait\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025302,
+    "name": "Graceful Gait",
+    "description": "A Spark that gives a skill hint for \"Graceful Gait\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025303,
+    "name": "Graceful Gait",
+    "description": "A Spark that gives a skill hint for \"Graceful Gait\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025501,
+    "name": "High Speed",
+    "description": "A Spark that gives a skill hint for \"High Speed\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025502,
+    "name": "High Speed",
+    "description": "A Spark that gives a skill hint for \"High Speed\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025503,
+    "name": "High Speed",
+    "description": "A Spark that gives a skill hint for \"High Speed\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
     "id": 2100101,
     "name": "Ignited Spirit SPD",
     "description": "A Spark that gives a skill hint for \"Ignited Spirit SPD\".",
@@ -6840,6 +6912,78 @@
     "type": 4
   },
   {
+    "id": 2102601,
+    "name": "Sun's Blessing",
+    "description": "A Spark that gives a skill hint for \"Sun's Blessing\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102602,
+    "name": "Sun's Blessing",
+    "description": "A Spark that gives a skill hint for \"Sun's Blessing\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102603,
+    "name": "Sun's Blessing",
+    "description": "A Spark that gives a skill hint for \"Sun's Blessing\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102701,
+    "name": "Sea's Blessing",
+    "description": "A Spark that gives a skill hint for \"Sea's Blessing\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102702,
+    "name": "Sea's Blessing",
+    "description": "A Spark that gives a skill hint for \"Sea's Blessing\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102703,
+    "name": "Sea's Blessing",
+    "description": "A Spark that gives a skill hint for \"Sea's Blessing\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102801,
+    "name": "Earth's Blessing",
+    "description": "A Spark that gives a skill hint for \"Earth's Blessing\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102802,
+    "name": "Earth's Blessing",
+    "description": "A Spark that gives a skill hint for \"Earth's Blessing\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2102803,
+    "name": "Earth's Blessing",
+    "description": "A Spark that gives a skill hint for \"Earth's Blessing\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
     "id": 3000101,
     "name": "URA Finale",
     "description": "A Spark that increases Speed and Stamina.",
@@ -6931,6 +7075,30 @@
     "id": 3000403,
     "name": "Our Grand Concert",
     "description": "A Spark that increases Speed and Guts.",
+    "rarity": 3,
+    "grade": 1,
+    "type": 6
+  },
+  {
+    "id": 3000501,
+    "name": "Grandmasters",
+    "description": "A Spark that increases Speed and Power.",
+    "rarity": 1,
+    "grade": 1,
+    "type": 6
+  },
+  {
+    "id": 3000502,
+    "name": "Grandmasters",
+    "description": "A Spark that increases Speed and Power.",
+    "rarity": 2,
+    "grade": 1,
+    "type": 6
+  },
+  {
+    "id": 3000503,
+    "name": "Grandmasters",
+    "description": "A Spark that increases Speed and Power.",
     "rarity": 3,
     "grade": 1,
     "type": 6
@@ -9168,6 +9336,30 @@
     "type": 3
   },
   {
+    "id": 10570101,
+    "name": "Lyrical Journey",
+    "description": "A Spark that increases the max values of Speed, Stamina, and Wit value. Gives a skill hint for \"Lyrical Journey\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10570102,
+    "name": "Lyrical Journey",
+    "description": "A Spark that increases the max values of Speed, Stamina, and Wit value. Gives a skill hint for \"Lyrical Journey\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10570103,
+    "name": "Lyrical Journey",
+    "description": "A Spark that increases the max values of Speed, Stamina, and Wit value. Gives a skill hint for \"Lyrical Journey\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
     "id": 10580101,
     "name": "I Never Goof Up!",
     "description": "A Spark that increases max Stamina value and max Guts value. Gives a skill hint for \"I Never Goof Up!\".",
@@ -9427,6 +9619,30 @@
     "id": 10650103,
     "name": "Hands in the Air Like Ya Don't Care!",
     "description": "A Spark that increases max Speed value and max Power value. Gives a skill hint for \"Hands in the Air Like Ya Don't Care!\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10660101,
+    "name": "Turbo BLAST!",
+    "description": "A Spark that increases max Speed value and gives a skill hint for \"Turbo BLAST!\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10660102,
+    "name": "Turbo BLAST!",
+    "description": "A Spark that increases max Speed value and gives a skill hint for \"Turbo BLAST!\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10660103,
+    "name": "Turbo BLAST!",
+    "description": "A Spark that increases max Speed value and gives a skill hint for \"Turbo BLAST!\".",
     "rarity": 3,
     "grade": 2,
     "type": 3

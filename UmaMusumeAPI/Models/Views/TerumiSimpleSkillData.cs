@@ -31,6 +31,13 @@ namespace UmaMusumeAPI.Models.Views
         public string EffectSummary2 { get; set; }
         public decimal? Duration2 { get; set; }
         public decimal? CooldownTime2 { get; set; }
+
+        // Evolution skill fields (null for skills that are not evolutions).
+        // Source: skill_upgrade_description; the base skill is the card's potential
+        // skill unlocked at the same rank (available_skill_set.need_rank).
+        public int? EvolvedFromSkillId { get; set; }
+        public int? EvolutionCardId { get; set; }
+        public int? EvolutionNeedRank { get; set; }
     }
 
     public class SkillEffect

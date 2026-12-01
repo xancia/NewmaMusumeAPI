@@ -65,6 +65,18 @@
         "skillId": 200511,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100101111,
+        "baseSkillId": 201351,
+        "needRank": 3
+      },
+      {
+        "skillId": 100101211,
+        "baseSkillId": 200511,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -131,6 +143,18 @@
       },
       {
         "skillId": 200461,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100102111,
+        "baseSkillId": 200591,
+        "needRank": 3
+      },
+      {
+        "skillId": 100102211,
+        "baseSkillId": 200461,
         "needRank": 5
       }
     ]
@@ -201,6 +225,18 @@
         "skillId": 202061,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100103111,
+        "baseSkillId": 201211,
+        "needRank": 3
+      },
+      {
+        "skillId": 100103211,
+        "baseSkillId": 202061,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -267,6 +303,18 @@
       },
       {
         "skillId": 200551,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100201111,
+        "baseSkillId": 200431,
+        "needRank": 3
+      },
+      {
+        "skillId": 100201211,
+        "baseSkillId": 200551,
         "needRank": 5
       }
     ]
@@ -337,6 +385,18 @@
         "skillId": 201131,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100301111,
+        "baseSkillId": 201331,
+        "needRank": 3
+      },
+      {
+        "skillId": 100301211,
+        "baseSkillId": 201131,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -403,6 +463,18 @@
       },
       {
         "skillId": 201141,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100302111,
+        "baseSkillId": 200571,
+        "needRank": 3
+      },
+      {
+        "skillId": 100302211,
+        "baseSkillId": 201141,
         "needRank": 5
       }
     ]
@@ -473,6 +545,18 @@
         "skillId": 201061,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100401111,
+        "baseSkillId": 201051,
+        "needRank": 3
+      },
+      {
+        "skillId": 100401211,
+        "baseSkillId": 201061,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -539,6 +623,18 @@
       },
       {
         "skillId": 200681,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100402111,
+        "baseSkillId": 201281,
+        "needRank": 3
+      },
+      {
+        "skillId": 100402211,
+        "baseSkillId": 200681,
         "needRank": 5
       }
     ]
@@ -609,6 +705,18 @@
         "skillId": 200571,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100501111,
+        "baseSkillId": 201071,
+        "needRank": 3
+      },
+      {
+        "skillId": 100501211,
+        "baseSkillId": 200571,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -675,6 +783,18 @@
       },
       {
         "skillId": 200581,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100502111,
+        "baseSkillId": 200772,
+        "needRank": 3
+      },
+      {
+        "skillId": 100502211,
+        "baseSkillId": 200581,
         "needRank": 5
       }
     ]
@@ -745,6 +865,18 @@
         "skillId": 200341,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100601111,
+        "baseSkillId": 201351,
+        "needRank": 3
+      },
+      {
+        "skillId": 100601211,
+        "baseSkillId": 200341,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -811,6 +943,18 @@
       },
       {
         "skillId": 200751,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100602111,
+        "baseSkillId": 201351,
+        "needRank": 3
+      },
+      {
+        "skillId": 100602211,
+        "baseSkillId": 200751,
         "needRank": 5
       }
     ]
@@ -881,6 +1025,18 @@
         "skillId": 201481,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100701111,
+        "baseSkillId": 201471,
+        "needRank": 3
+      },
+      {
+        "skillId": 100701211,
+        "baseSkillId": 201481,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -947,6 +1103,18 @@
       },
       {
         "skillId": 202101,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100702111,
+        "baseSkillId": 200751,
+        "needRank": 3
+      },
+      {
+        "skillId": 100702211,
+        "baseSkillId": 202101,
         "needRank": 5
       }
     ]
@@ -1017,6 +1185,18 @@
         "skillId": 200701,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100801111,
+        "baseSkillId": 200381,
+        "needRank": 3
+      },
+      {
+        "skillId": 100801211,
+        "baseSkillId": 200701,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1083,6 +1263,18 @@
       },
       {
         "skillId": 202451,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100802111,
+        "baseSkillId": 200491,
+        "needRank": 3
+      },
+      {
+        "skillId": 100802211,
+        "baseSkillId": 202451,
         "needRank": 5
       }
     ]
@@ -1153,6 +1345,18 @@
         "skillId": 200571,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100901111,
+        "baseSkillId": 200721,
+        "needRank": 3
+      },
+      {
+        "skillId": 100901211,
+        "baseSkillId": 200571,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1219,6 +1423,18 @@
       },
       {
         "skillId": 202461,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 100902111,
+        "baseSkillId": 201281,
+        "needRank": 3
+      },
+      {
+        "skillId": 100902211,
+        "baseSkillId": 202461,
         "needRank": 5
       }
     ]
@@ -1289,6 +1505,18 @@
         "skillId": 200681,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101001111,
+        "baseSkillId": 201051,
+        "needRank": 3
+      },
+      {
+        "skillId": 101001211,
+        "baseSkillId": 200681,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1355,6 +1583,18 @@
       },
       {
         "skillId": 201901,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101002111,
+        "baseSkillId": 200681,
+        "needRank": 3
+      },
+      {
+        "skillId": 101002211,
+        "baseSkillId": 201901,
         "needRank": 5
       }
     ]
@@ -1425,6 +1665,18 @@
         "skillId": 200601,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101101111,
+        "baseSkillId": 201151,
+        "needRank": 3
+      },
+      {
+        "skillId": 101101211,
+        "baseSkillId": 200601,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1491,6 +1743,18 @@
       },
       {
         "skillId": 201421,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101102111,
+        "baseSkillId": 200741,
+        "needRank": 3
+      },
+      {
+        "skillId": 101102211,
+        "baseSkillId": 201421,
         "needRank": 5
       }
     ]
@@ -1561,6 +1825,18 @@
         "skillId": 200631,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101201111,
+        "baseSkillId": 200731,
+        "needRank": 3
+      },
+      {
+        "skillId": 101201211,
+        "baseSkillId": 200631,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1627,6 +1903,18 @@
       },
       {
         "skillId": 200561,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101301111,
+        "baseSkillId": 201191,
+        "needRank": 3
+      },
+      {
+        "skillId": 101301211,
+        "baseSkillId": 200561,
         "needRank": 5
       }
     ]
@@ -1697,6 +1985,18 @@
         "skillId": 200361,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101302111,
+        "baseSkillId": 200741,
+        "needRank": 3
+      },
+      {
+        "skillId": 101302211,
+        "baseSkillId": 200361,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1763,6 +2063,18 @@
       },
       {
         "skillId": 202191,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101303111,
+        "baseSkillId": 202011,
+        "needRank": 3
+      },
+      {
+        "skillId": 101303211,
+        "baseSkillId": 202191,
         "needRank": 5
       }
     ]
@@ -1833,6 +2145,18 @@
         "skillId": 200561,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101401111,
+        "baseSkillId": 201121,
+        "needRank": 3
+      },
+      {
+        "skillId": 101401211,
+        "baseSkillId": 200561,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -1899,6 +2223,18 @@
       },
       {
         "skillId": 200611,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101402111,
+        "baseSkillId": 200701,
+        "needRank": 3
+      },
+      {
+        "skillId": 101402211,
+        "baseSkillId": 200611,
         "needRank": 5
       }
     ]
@@ -1969,6 +2305,18 @@
         "skillId": 200721,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101501111,
+        "baseSkillId": 200581,
+        "needRank": 3
+      },
+      {
+        "skillId": 101501211,
+        "baseSkillId": 200721,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2035,6 +2383,18 @@
       },
       {
         "skillId": 202011,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101502111,
+        "baseSkillId": 200351,
+        "needRank": 3
+      },
+      {
+        "skillId": 101502211,
+        "baseSkillId": 202011,
         "needRank": 5
       }
     ]
@@ -2105,6 +2465,18 @@
         "skillId": 200511,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101601111,
+        "baseSkillId": 200361,
+        "needRank": 3
+      },
+      {
+        "skillId": 101601211,
+        "baseSkillId": 200511,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2171,6 +2543,18 @@
       },
       {
         "skillId": 202481,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101602111,
+        "baseSkillId": 202471,
+        "needRank": 3
+      },
+      {
+        "skillId": 101602211,
+        "baseSkillId": 202481,
         "needRank": 5
       }
     ]
@@ -2241,6 +2625,18 @@
         "skillId": 200331,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101701111,
+        "baseSkillId": 201151,
+        "needRank": 3
+      },
+      {
+        "skillId": 101701211,
+        "baseSkillId": 200331,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2307,6 +2703,18 @@
       },
       {
         "skillId": 200194,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101702111,
+        "baseSkillId": 200561,
+        "needRank": 3
+      },
+      {
+        "skillId": 101702211,
+        "baseSkillId": 200194,
         "needRank": 5
       }
     ]
@@ -2377,6 +2785,18 @@
         "skillId": 200501,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101801111,
+        "baseSkillId": 201371,
+        "needRank": 3
+      },
+      {
+        "skillId": 101801211,
+        "baseSkillId": 200501,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2443,6 +2863,18 @@
       },
       {
         "skillId": 200341,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101802111,
+        "baseSkillId": 201071,
+        "needRank": 3
+      },
+      {
+        "skillId": 101802211,
+        "baseSkillId": 200341,
         "needRank": 5
       }
     ]
@@ -2513,6 +2945,18 @@
         "skillId": 201681,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101901111,
+        "baseSkillId": 201592,
+        "needRank": 3
+      },
+      {
+        "skillId": 101901211,
+        "baseSkillId": 201681,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2579,6 +3023,18 @@
       },
       {
         "skillId": 202271,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 101902111,
+        "baseSkillId": 200461,
+        "needRank": 3
+      },
+      {
+        "skillId": 101902211,
+        "baseSkillId": 202271,
         "needRank": 5
       }
     ]
@@ -2649,6 +3105,18 @@
         "skillId": 200541,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102001111,
+        "baseSkillId": 201191,
+        "needRank": 3
+      },
+      {
+        "skillId": 102001211,
+        "baseSkillId": 200541,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2715,6 +3183,18 @@
       },
       {
         "skillId": 201271,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102002111,
+        "baseSkillId": 200541,
+        "needRank": 3
+      },
+      {
+        "skillId": 102002211,
+        "baseSkillId": 201271,
         "needRank": 5
       }
     ]
@@ -2785,6 +3265,18 @@
         "skillId": 201612,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102101111,
+        "baseSkillId": 200591,
+        "needRank": 3
+      },
+      {
+        "skillId": 102101211,
+        "baseSkillId": 201612,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2851,6 +3343,18 @@
       },
       {
         "skillId": 200461,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102102111,
+        "baseSkillId": 200721,
+        "needRank": 3
+      },
+      {
+        "skillId": 102102211,
+        "baseSkillId": 200461,
         "needRank": 5
       }
     ]
@@ -2921,6 +3425,18 @@
         "skillId": 201341,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102201111,
+        "baseSkillId": 200581,
+        "needRank": 3
+      },
+      {
+        "skillId": 102201211,
+        "baseSkillId": 201341,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -2987,6 +3503,18 @@
       },
       {
         "skillId": 201901,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102202111,
+        "baseSkillId": 201051,
+        "needRank": 3
+      },
+      {
+        "skillId": 102202211,
+        "baseSkillId": 201901,
         "needRank": 5
       }
     ]
@@ -3057,6 +3585,18 @@
         "skillId": 200741,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102301111,
+        "baseSkillId": 200561,
+        "needRank": 3
+      },
+      {
+        "skillId": 102301211,
+        "baseSkillId": 200741,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3123,6 +3663,18 @@
       },
       {
         "skillId": 200511,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102302111,
+        "baseSkillId": 201201,
+        "needRank": 3
+      },
+      {
+        "skillId": 102302211,
+        "baseSkillId": 200511,
         "needRank": 5
       }
     ]
@@ -3193,6 +3745,18 @@
         "skillId": 200491,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102401111,
+        "baseSkillId": 200381,
+        "needRank": 3
+      },
+      {
+        "skillId": 102401211,
+        "baseSkillId": 200491,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3259,6 +3823,18 @@
       },
       {
         "skillId": 200351,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102402111,
+        "baseSkillId": 201161,
+        "needRank": 3
+      },
+      {
+        "skillId": 102402211,
+        "baseSkillId": 200351,
         "needRank": 5
       }
     ]
@@ -3329,6 +3905,18 @@
         "skillId": 201221,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102501111,
+        "baseSkillId": 201421,
+        "needRank": 3
+      },
+      {
+        "skillId": 102501211,
+        "baseSkillId": 201221,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3395,6 +3983,18 @@
       },
       {
         "skillId": 200711,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102601111,
+        "baseSkillId": 200531,
+        "needRank": 3
+      },
+      {
+        "skillId": 102601211,
+        "baseSkillId": 200711,
         "needRank": 5
       }
     ]
@@ -3465,6 +4065,18 @@
         "skillId": 200431,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102602111,
+        "baseSkillId": 200541,
+        "needRank": 3
+      },
+      {
+        "skillId": 102602211,
+        "baseSkillId": 200431,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3531,6 +4143,18 @@
       },
       {
         "skillId": 200611,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102701111,
+        "baseSkillId": 200721,
+        "needRank": 3
+      },
+      {
+        "skillId": 102701211,
+        "baseSkillId": 200611,
         "needRank": 5
       }
     ]
@@ -3601,6 +4225,18 @@
         "skillId": 202171,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102702111,
+        "baseSkillId": 201341,
+        "needRank": 3
+      },
+      {
+        "skillId": 102702211,
+        "baseSkillId": 202171,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3667,6 +4303,18 @@
       },
       {
         "skillId": 201351,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102801111,
+        "baseSkillId": 201001,
+        "needRank": 3
+      },
+      {
+        "skillId": 102801211,
+        "baseSkillId": 201351,
         "needRank": 5
       }
     ]
@@ -3737,6 +4385,18 @@
         "skillId": 201341,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 102901111,
+        "baseSkillId": 200491,
+        "needRank": 3
+      },
+      {
+        "skillId": 102901211,
+        "baseSkillId": 201341,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3803,6 +4463,18 @@
       },
       {
         "skillId": 200741,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103001111,
+        "baseSkillId": 201341,
+        "needRank": 3
+      },
+      {
+        "skillId": 103001211,
+        "baseSkillId": 200741,
         "needRank": 5
       }
     ]
@@ -3873,6 +4545,18 @@
         "skillId": 200772,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103002111,
+        "baseSkillId": 200561,
+        "needRank": 3
+      },
+      {
+        "skillId": 103002211,
+        "baseSkillId": 200772,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -3939,6 +4623,18 @@
       },
       {
         "skillId": 202131,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103101111,
+        "baseSkillId": 201281,
+        "needRank": 3
+      },
+      {
+        "skillId": 103101211,
+        "baseSkillId": 202131,
         "needRank": 5
       }
     ]
@@ -4009,6 +4705,18 @@
         "skillId": 201253,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103102111,
+        "baseSkillId": 200431,
+        "needRank": 3
+      },
+      {
+        "skillId": 103102211,
+        "baseSkillId": 201253,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4075,6 +4783,18 @@
       },
       {
         "skillId": 200571,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103201111,
+        "baseSkillId": 201151,
+        "needRank": 3
+      },
+      {
+        "skillId": 103201211,
+        "baseSkillId": 200571,
         "needRank": 5
       }
     ]
@@ -4145,6 +4865,18 @@
         "skillId": 200631,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103301111,
+        "baseSkillId": 201491,
+        "needRank": 3
+      },
+      {
+        "skillId": 103301211,
+        "baseSkillId": 200631,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4211,6 +4943,18 @@
       },
       {
         "skillId": 202001,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103401111,
+        "baseSkillId": 201612,
+        "needRank": 3
+      },
+      {
+        "skillId": 103401211,
+        "baseSkillId": 202001,
         "needRank": 5
       }
     ]
@@ -4281,6 +5025,18 @@
         "skillId": 200641,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103402111,
+        "baseSkillId": 200751,
+        "needRank": 3
+      },
+      {
+        "skillId": 103402211,
+        "baseSkillId": 200641,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4347,6 +5103,18 @@
       },
       {
         "skillId": 200591,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103501111,
+        "baseSkillId": 201401,
+        "needRank": 3
+      },
+      {
+        "skillId": 103501211,
+        "baseSkillId": 200591,
         "needRank": 5
       }
     ]
@@ -4417,6 +5185,18 @@
         "skillId": 201701,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103502111,
+        "baseSkillId": 201411,
+        "needRank": 3
+      },
+      {
+        "skillId": 103502211,
+        "baseSkillId": 201701,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4483,6 +5263,18 @@
       },
       {
         "skillId": 201453,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103601111,
+        "baseSkillId": 202101,
+        "needRank": 3
+      },
+      {
+        "skillId": 103601211,
+        "baseSkillId": 201453,
         "needRank": 5
       }
     ]
@@ -4553,6 +5345,18 @@
         "skillId": 200511,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103701111,
+        "baseSkillId": 200501,
+        "needRank": 3
+      },
+      {
+        "skillId": 103701211,
+        "baseSkillId": 200511,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4619,6 +5423,18 @@
       },
       {
         "skillId": 201103,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103702111,
+        "baseSkillId": 201151,
+        "needRank": 3
+      },
+      {
+        "skillId": 103702211,
+        "baseSkillId": 201103,
         "needRank": 5
       }
     ]
@@ -4689,6 +5505,18 @@
         "skillId": 201011,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103801111,
+        "baseSkillId": 201371,
+        "needRank": 3
+      },
+      {
+        "skillId": 103801211,
+        "baseSkillId": 201011,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4755,6 +5583,18 @@
       },
       {
         "skillId": 200651,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103802111,
+        "baseSkillId": 201011,
+        "needRank": 3
+      },
+      {
+        "skillId": 103802211,
+        "baseSkillId": 200651,
         "needRank": 5
       }
     ]
@@ -4825,6 +5665,18 @@
         "skillId": 200611,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 103901111,
+        "baseSkillId": 200491,
+        "needRank": 3
+      },
+      {
+        "skillId": 103901211,
+        "baseSkillId": 200611,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -4891,6 +5743,18 @@
       },
       {
         "skillId": 200601,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104001111,
+        "baseSkillId": 200691,
+        "needRank": 3
+      },
+      {
+        "skillId": 104001211,
+        "baseSkillId": 200601,
         "needRank": 5
       }
     ]
@@ -4961,6 +5825,18 @@
         "skillId": 201691,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104002111,
+        "baseSkillId": 201091,
+        "needRank": 3
+      },
+      {
+        "skillId": 104002211,
+        "baseSkillId": 201691,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5027,6 +5903,18 @@
       },
       {
         "skillId": 200981,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104101111,
+        "baseSkillId": 200651,
+        "needRank": 3
+      },
+      {
+        "skillId": 104101211,
+        "baseSkillId": 200981,
         "needRank": 5
       }
     ]
@@ -5097,6 +5985,18 @@
         "skillId": 201071,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104201111,
+        "baseSkillId": 200963,
+        "needRank": 3
+      },
+      {
+        "skillId": 104201211,
+        "baseSkillId": 201071,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5163,6 +6063,18 @@
       },
       {
         "skillId": 202341,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104301111,
+        "baseSkillId": 202281,
+        "needRank": 3
+      },
+      {
+        "skillId": 104301211,
+        "baseSkillId": 202341,
         "needRank": 5
       }
     ]
@@ -5233,6 +6145,18 @@
         "skillId": 201511,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104401111,
+        "baseSkillId": 201481,
+        "needRank": 3
+      },
+      {
+        "skillId": 104401211,
+        "baseSkillId": 201511,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5299,6 +6223,18 @@
       },
       {
         "skillId": 200351,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104501111,
+        "baseSkillId": 201371,
+        "needRank": 3
+      },
+      {
+        "skillId": 104501211,
+        "baseSkillId": 200351,
         "needRank": 5
       }
     ]
@@ -5369,6 +6305,18 @@
         "skillId": 201161,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104502111,
+        "baseSkillId": 200331,
+        "needRank": 3
+      },
+      {
+        "skillId": 104502211,
+        "baseSkillId": 201161,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5435,6 +6383,18 @@
       },
       {
         "skillId": 201671,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104601111,
+        "baseSkillId": 200451,
+        "needRank": 3
+      },
+      {
+        "skillId": 104601211,
+        "baseSkillId": 201671,
         "needRank": 5
       }
     ]
@@ -5505,6 +6465,18 @@
         "skillId": 202311,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104602111,
+        "baseSkillId": 201671,
+        "needRank": 3
+      },
+      {
+        "skillId": 104602211,
+        "baseSkillId": 202311,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5571,6 +6543,18 @@
       },
       {
         "skillId": 201113,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104701111,
+        "baseSkillId": 200571,
+        "needRank": 3
+      },
+      {
+        "skillId": 104701211,
+        "baseSkillId": 201113,
         "needRank": 5
       }
     ]
@@ -5641,6 +6625,18 @@
         "skillId": 200571,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104801111,
+        "baseSkillId": 200601,
+        "needRank": 3
+      },
+      {
+        "skillId": 104801211,
+        "baseSkillId": 200571,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5707,6 +6703,18 @@
       },
       {
         "skillId": 202441,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 104901111,
+        "baseSkillId": 202031,
+        "needRank": 3
+      },
+      {
+        "skillId": 104901211,
+        "baseSkillId": 202441,
         "needRank": 5
       }
     ]
@@ -5777,6 +6785,18 @@
         "skillId": 200641,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105001111,
+        "baseSkillId": 200621,
+        "needRank": 3
+      },
+      {
+        "skillId": 105001211,
+        "baseSkillId": 200641,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5843,6 +6863,18 @@
       },
       {
         "skillId": 202081,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105002111,
+        "baseSkillId": 202381,
+        "needRank": 3
+      },
+      {
+        "skillId": 105002211,
+        "baseSkillId": 202081,
         "needRank": 5
       }
     ]
@@ -5913,6 +6945,18 @@
         "skillId": 201341,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105101111,
+        "baseSkillId": 200361,
+        "needRank": 3
+      },
+      {
+        "skillId": 105101211,
+        "baseSkillId": 201341,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -5979,6 +7023,18 @@
       },
       {
         "skillId": 200471,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105201111,
+        "baseSkillId": 200441,
+        "needRank": 3
+      },
+      {
+        "skillId": 105201211,
+        "baseSkillId": 200471,
         "needRank": 5
       }
     ]
@@ -6049,6 +7105,18 @@
         "skillId": 201401,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105202111,
+        "baseSkillId": 200451,
+        "needRank": 3
+      },
+      {
+        "skillId": 105202211,
+        "baseSkillId": 201401,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6115,6 +7183,18 @@
       },
       {
         "skillId": 202111,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105301111,
+        "baseSkillId": 200611,
+        "needRank": 3
+      },
+      {
+        "skillId": 105301211,
+        "baseSkillId": 202111,
         "needRank": 5
       }
     ]
@@ -6185,6 +7265,18 @@
         "skillId": 201561,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105601111,
+        "baseSkillId": 201231,
+        "needRank": 3
+      },
+      {
+        "skillId": 105601211,
+        "baseSkillId": 201561,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6251,6 +7343,98 @@
       },
       {
         "skillId": 200751,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105602111,
+        "baseSkillId": 201211,
+        "needRank": 3
+      },
+      {
+        "skillId": 105602211,
+        "baseSkillId": 200751,
+        "needRank": 5
+      }
+    ]
+  },
+  {
+    "charaId": 1057,
+    "charaName": "Mr. C.B.",
+    "voiceActor": "Yurina Amami",
+    "cardId": 105701,
+    "cardTitle": "[Clear Bliss]",
+    "supportCardId": 10078,
+    "startDate": "2026-12-01T22:00:00",
+    "baseSpeed": 123,
+    "baseStamina": 105,
+    "basePower": 113,
+    "baseGuts": 102,
+    "baseWisdom": 107,
+    "talentSpeed": 10,
+    "talentStamina": 10,
+    "talentPower": 0,
+    "talentGuts": 0,
+    "talentWisdom": 10,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "G",
+    "aptitudeShort": "G",
+    "aptitudeMile": "B",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "A",
+    "aptitudeRunner": "G",
+    "aptitudeLeader": "E",
+    "aptitudeBetweener": "A",
+    "aptitudeChaser": "A",
+    "birthYear": 1980,
+    "birthMonth": 4,
+    "birthDay": 7,
+    "sex": 1,
+    "height": 2,
+    "bust": 2,
+    "charaCategory": 0,
+    "uraObjectives": 1057,
+    "skillIds": "100571,200232,200641,200642,201142,201591,202521,202522",
+    "potentialSkills": [
+      {
+        "skillId": 200642,
+        "needRank": 0
+      },
+      {
+        "skillId": 201142,
+        "needRank": 0
+      },
+      {
+        "skillId": 202522,
+        "needRank": 0
+      },
+      {
+        "skillId": 200232,
+        "needRank": 2
+      },
+      {
+        "skillId": 202521,
+        "needRank": 3
+      },
+      {
+        "skillId": 201591,
+        "needRank": 4
+      },
+      {
+        "skillId": 200641,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105701111,
+        "baseSkillId": 202521,
+        "needRank": 3
+      },
+      {
+        "skillId": 105701211,
+        "baseSkillId": 200641,
         "needRank": 5
       }
     ]
@@ -6321,6 +7505,18 @@
         "skillId": 200471,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105801111,
+        "baseSkillId": 200581,
+        "needRank": 3
+      },
+      {
+        "skillId": 105801211,
+        "baseSkillId": 200471,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6387,6 +7583,18 @@
       },
       {
         "skillId": 200351,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105802111,
+        "baseSkillId": 201901,
+        "needRank": 3
+      },
+      {
+        "skillId": 105802211,
+        "baseSkillId": 200351,
         "needRank": 5
       }
     ]
@@ -6457,6 +7665,18 @@
         "skillId": 200064,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105901111,
+        "baseSkillId": 201441,
+        "needRank": 3
+      },
+      {
+        "skillId": 105901211,
+        "baseSkillId": 200064,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6523,6 +7743,18 @@
       },
       {
         "skillId": 202081,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 105902111,
+        "baseSkillId": 202121,
+        "needRank": 3
+      },
+      {
+        "skillId": 105902211,
+        "baseSkillId": 202081,
         "needRank": 5
       }
     ]
@@ -6593,6 +7825,18 @@
         "skillId": 201441,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106001111,
+        "baseSkillId": 201161,
+        "needRank": 3
+      },
+      {
+        "skillId": 106001211,
+        "baseSkillId": 201441,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6659,6 +7903,18 @@
       },
       {
         "skillId": 200491,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106002111,
+        "baseSkillId": 201151,
+        "needRank": 3
+      },
+      {
+        "skillId": 106002211,
+        "baseSkillId": 200491,
         "needRank": 5
       }
     ]
@@ -6729,6 +7985,18 @@
         "skillId": 201431,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106101111,
+        "baseSkillId": 200671,
+        "needRank": 3
+      },
+      {
+        "skillId": 106101211,
+        "baseSkillId": 201431,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6795,6 +8063,18 @@
       },
       {
         "skillId": 200174,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106102111,
+        "baseSkillId": 200611,
+        "needRank": 3
+      },
+      {
+        "skillId": 106102211,
+        "baseSkillId": 200174,
         "needRank": 5
       }
     ]
@@ -6865,6 +8145,18 @@
         "skillId": 201211,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106201111,
+        "baseSkillId": 200481,
+        "needRank": 3
+      },
+      {
+        "skillId": 106201211,
+        "baseSkillId": 201211,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -6931,6 +8223,18 @@
       },
       {
         "skillId": 201191,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106401111,
+        "baseSkillId": 201662,
+        "needRank": 3
+      },
+      {
+        "skillId": 106401211,
+        "baseSkillId": 201191,
         "needRank": 5
       }
     ]
@@ -7001,6 +8305,98 @@
         "skillId": 202501,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106501111,
+        "baseSkillId": 201051,
+        "needRank": 3
+      },
+      {
+        "skillId": 106501211,
+        "baseSkillId": 202501,
+        "needRank": 5
+      }
+    ]
+  },
+  {
+    "charaId": 1066,
+    "charaName": "Twin Turbo",
+    "voiceActor": "Miharu Hanai",
+    "cardId": 106601,
+    "cardTitle": "[Turbo Engine! Full Throttle!]",
+    "supportCardId": 10051,
+    "startDate": "2026-12-01T22:00:00",
+    "baseSpeed": 137,
+    "baseStamina": 98,
+    "basePower": 107,
+    "baseGuts": 119,
+    "baseWisdom": 89,
+    "talentSpeed": 30,
+    "talentStamina": 0,
+    "talentPower": 0,
+    "talentGuts": 0,
+    "talentWisdom": 0,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "F",
+    "aptitudeShort": "G",
+    "aptitudeMile": "A",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "E",
+    "aptitudeRunner": "A",
+    "aptitudeLeader": "G",
+    "aptitudeBetweener": "G",
+    "aptitudeChaser": "G",
+    "birthYear": 1988,
+    "birthMonth": 4,
+    "birthDay": 13,
+    "sex": 1,
+    "height": 1,
+    "bust": 1,
+    "charaCategory": 0,
+    "uraObjectives": 1066,
+    "skillIds": "100661,200432,200531,200532,201252,201282,202391,202392",
+    "potentialSkills": [
+      {
+        "skillId": 200532,
+        "needRank": 0
+      },
+      {
+        "skillId": 201282,
+        "needRank": 0
+      },
+      {
+        "skillId": 202392,
+        "needRank": 0
+      },
+      {
+        "skillId": 201252,
+        "needRank": 2
+      },
+      {
+        "skillId": 202391,
+        "needRank": 3
+      },
+      {
+        "skillId": 200432,
+        "needRank": 4
+      },
+      {
+        "skillId": 200531,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106601111,
+        "baseSkillId": 202391,
+        "needRank": 3
+      },
+      {
+        "skillId": 106601211,
+        "baseSkillId": 200531,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7067,6 +8463,18 @@
       },
       {
         "skillId": 200014,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106701111,
+        "baseSkillId": 201691,
+        "needRank": 3
+      },
+      {
+        "skillId": 106701211,
+        "baseSkillId": 200014,
         "needRank": 5
       }
     ]
@@ -7137,6 +8545,18 @@
         "skillId": 201221,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106702111,
+        "baseSkillId": 202421,
+        "needRank": 3
+      },
+      {
+        "skillId": 106702211,
+        "baseSkillId": 201221,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7203,6 +8623,18 @@
       },
       {
         "skillId": 201173,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106801111,
+        "baseSkillId": 200531,
+        "needRank": 3
+      },
+      {
+        "skillId": 106801211,
+        "baseSkillId": 201173,
         "needRank": 5
       }
     ]
@@ -7273,6 +8705,18 @@
         "skillId": 200531,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106802111,
+        "baseSkillId": 200541,
+        "needRank": 3
+      },
+      {
+        "skillId": 106802211,
+        "baseSkillId": 200531,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7339,6 +8783,18 @@
       },
       {
         "skillId": 200174,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106901111,
+        "baseSkillId": 200581,
+        "needRank": 3
+      },
+      {
+        "skillId": 106901211,
+        "baseSkillId": 200174,
         "needRank": 5
       }
     ]
@@ -7409,6 +8865,18 @@
         "skillId": 201701,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 107101111,
+        "baseSkillId": 200571,
+        "needRank": 3
+      },
+      {
+        "skillId": 107101211,
+        "baseSkillId": 201701,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7475,6 +8943,18 @@
       },
       {
         "skillId": 200731,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 107201111,
+        "baseSkillId": 200461,
+        "needRank": 3
+      },
+      {
+        "skillId": 107201211,
+        "baseSkillId": 200731,
         "needRank": 5
       }
     ]
@@ -7545,6 +9025,18 @@
         "skillId": 202071,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 107401111,
+        "baseSkillId": 200471,
+        "needRank": 3
+      },
+      {
+        "skillId": 107401211,
+        "baseSkillId": 202071,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7611,6 +9103,18 @@
       },
       {
         "skillId": 202411,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 107801111,
+        "baseSkillId": 201051,
+        "needRank": 3
+      },
+      {
+        "skillId": 107801211,
+        "baseSkillId": 202411,
         "needRank": 5
       }
     ]
@@ -7681,6 +9185,18 @@
         "skillId": 202041,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 108701111,
+        "baseSkillId": 200531,
+        "needRank": 3
+      },
+      {
+        "skillId": 108701211,
+        "baseSkillId": 202041,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7747,6 +9263,18 @@
       },
       {
         "skillId": 202331,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 109801111,
+        "baseSkillId": 202261,
+        "needRank": 3
+      },
+      {
+        "skillId": 109801211,
+        "baseSkillId": 202331,
         "needRank": 5
       }
     ]
@@ -7817,6 +9345,18 @@
         "skillId": 201671,
         "needRank": 5
       }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 109901111,
+        "baseSkillId": 200561,
+        "needRank": 3
+      },
+      {
+        "skillId": 109901211,
+        "baseSkillId": 201671,
+        "needRank": 5
+      }
     ]
   },
   {
@@ -7883,6 +9423,18 @@
       },
       {
         "skillId": 202301,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 110001111,
+        "baseSkillId": 201071,
+        "needRank": 3
+      },
+      {
+        "skillId": 110001211,
+        "baseSkillId": 202301,
         "needRank": 5
       }
     ]

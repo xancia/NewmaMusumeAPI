@@ -9,6 +9,18 @@ namespace UmaMusumeAPI.Models.Views
         public int NeedRank { get; set; }
     }
 
+    public class TerumiEvolutionSkill
+    {
+        // The evolved skill (e.g. 100101111 "Gluttonous Ruler")
+        public int SkillId { get; set; }
+
+        // The potential skill it evolves from (e.g. 201351 "Gourmand")
+        public int? BaseSkillId { get; set; }
+
+        // Potential level that unlocks the evolution (3 or 5)
+        public int NeedRank { get; set; }
+    }
+
     public class TerumiCharacterData
     {
         public int CharaId { get; set; }
@@ -66,5 +78,6 @@ namespace UmaMusumeAPI.Models.Views
         // Skills
         public string SkillIds { get; set; }
         public List<TerumiPotentialSkill> PotentialSkills { get; set; } = new();
+        public List<TerumiEvolutionSkill> EvolutionSkills { get; set; } = new();
     }
 }

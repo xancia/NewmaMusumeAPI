@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -15,6 +16,26 @@ namespace UmaMusumeAPI.Controllers.Views
     public class TerumiSimpleSkillDataController : ControllerBase
     {
         private const int MaxAbilityEffectSlotsPerCondition = 3;
+
+        // Evolution skills: skill_upgrade_description links an evolved skill to the card
+        // that owns it and the potential level (rank) that unlocks it. The skill it evolves
+        // from is that card's potential skill unlocked at the same rank. Grouped by skill_id
+        // so a skill can never be duplicated in the result set.
+        private const string EvolutionJoin =
+            @"LEFT JOIN (
+                        SELECT
+                            sud.skill_id,
+                            MIN(sud.card_id) as card_id,
+                            MIN(sud.`rank`) as need_rank,
+                            MIN(ass.skill_id) as base_skill_id
+                        FROM skill_upgrade_description sud
+                        INNER JOIN card_data c ON c.id = sud.card_id
+                        LEFT JOIN available_skill_set ass
+                            ON ass.available_skill_set_id = c.available_skill_set_id
+                            AND ass.need_rank = sud.`rank`
+                        GROUP BY sud.skill_id
+                    ) evo ON evo.skill_id = s.id";
+
         private readonly string _connectionString;
 
         public TerumiSimpleSkillDataController(UmaMusumeDbContext context)
@@ -69,11 +90,15 @@ namespace UmaMusumeAPI.Controllers.Views
                         t_desc.text as skillDesc,
                         (SELECT GROUP_CONCAT(DISTINCT support_card_id ORDER BY support_card_id SEPARATOR ',')
                          FROM single_mode_hint_gain
-                         WHERE hint_gain_type = 0 AND hint_value_1 = s.id) as supportCardIds
+                         WHERE hint_gain_type = 0 AND hint_value_1 = s.id) as supportCardIds,
+                        evo.base_skill_id as evolvedFromSkillId,
+                        evo.card_id as evolutionCardId,
+                        evo.need_rank as evolutionNeedRank
                     FROM skill_data s
                     LEFT JOIN text_data t_name ON t_name.category = 47 AND t_name.index = s.id
                     LEFT JOIN text_data t_desc ON t_desc.category = 48 AND t_desc.index = s.id
-                    LEFT JOIN single_mode_skill_need_point smsnp ON smsnp.id = s.id";
+                    LEFT JOIN single_mode_skill_need_point smsnp ON smsnp.id = s.id
+                    " + EvolutionJoin;
 
                 using (var command = new MySqlCommand(query, connection))
                 using (var reader = await command.ExecuteReaderAsync())
@@ -146,6 +171,9 @@ namespace UmaMusumeAPI.Controllers.Views
                                 : reader.GetString("supportCardIds"),
                             Effects = new List<SkillEffect>(),
                             Effects2 = new List<SkillEffect>(),
+                            EvolvedFromSkillId = ReadNullableInt(reader, "evolvedFromSkillId"),
+                            EvolutionCardId = ReadNullableInt(reader, "evolutionCardId"),
+                            EvolutionNeedRank = ReadNullableInt(reader, "evolutionNeedRank"),
                         };
 
                         // Parse condition 1 effects
@@ -244,11 +272,15 @@ namespace UmaMusumeAPI.Controllers.Views
                         t_desc.text as skillDesc,
                         (SELECT GROUP_CONCAT(DISTINCT support_card_id ORDER BY support_card_id SEPARATOR ',')
                          FROM single_mode_hint_gain
-                         WHERE hint_gain_type = 0 AND hint_value_1 = s.id) as supportCardIds
+                         WHERE hint_gain_type = 0 AND hint_value_1 = s.id) as supportCardIds,
+                        evo.base_skill_id as evolvedFromSkillId,
+                        evo.card_id as evolutionCardId,
+                        evo.need_rank as evolutionNeedRank
                     FROM skill_data s
                     LEFT JOIN text_data t_name ON t_name.category = 47 AND t_name.index = s.id
                     LEFT JOIN text_data t_desc ON t_desc.category = 48 AND t_desc.index = s.id
                     LEFT JOIN single_mode_skill_need_point smsnp ON smsnp.id = s.id
+                    " + EvolutionJoin + @"
                     WHERE s.id = @skillId";
 
                 using (var command = new MySqlCommand(query, connection))
@@ -329,6 +361,9 @@ namespace UmaMusumeAPI.Controllers.Views
                                     : reader.GetString("supportCardIds"),
                                 Effects = new List<SkillEffect>(),
                                 Effects2 = new List<SkillEffect>(),
+                                EvolvedFromSkillId = ReadNullableInt(reader, "evolvedFromSkillId"),
+                                EvolutionCardId = ReadNullableInt(reader, "evolutionCardId"),
+                                EvolutionNeedRank = ReadNullableInt(reader, "evolutionNeedRank"),
                             };
 
                             // Parse condition 1 effects
@@ -455,11 +490,11 @@ namespace UmaMusumeAPI.Controllers.Views
                     else
                         return "Lane Effect";
                     break;
-                case 10: // Gate/Start reaction
-                    if (abilityValue < 0) // Negative = faster start
+                case 10: // Start reaction time multiplier (x10000): below 1x = faster start
+                    if (abilityValue < 10000)
                         return "Gate";
                     else
-                        isDebuff = true; // Positive = slower start
+                        isDebuff = true; // above 1x = slower start (e.g. Gatekept)
                     break;
                 case 8: // Field of view
                     if (abilityValue < 0)
@@ -467,15 +502,17 @@ namespace UmaMusumeAPI.Controllers.Views
                     else
                         return "Vision";
                     break;
-                case 21: // Mood/Give-up tendency - always affects opponents negatively
+                case 21: // Current speed change - every value in the game data is negative
                     isDebuff = true;
                     break;
-                case 13: // Frenzy/calm-down time - always a debuff when applied to enemies
+                case 13: // Rushed duration - always applied to other runners
                     isDebuff = true;
                     break;
-                case 6: // Unknown type 6
+                case 6: // Runaway
                     return "Special";
-                case 502: // Unknown type 502
+                case 501: // Racing Carnival bonus
+                case 502:
+                case 503:
                     return "Special";
                 default:
                     // Fall back to database category
@@ -488,61 +525,73 @@ namespace UmaMusumeAPI.Controllers.Views
             return GetSkillCategoryName(dbCategory);
         }
 
+        // Maps skill_data.ability_type_* to a readable effect. Raw values are stored x10000.
+        // Unknown types fall back to "Type{n}" with an empty DisplayText so they're easy to spot.
         private SkillEffect CreateSkillEffect(int abilityType, int abilityValue)
         {
-            var effect = new SkillEffect();
             var valueDecimal = abilityValue / 10000m;
+            var isFlatStat = abilityType is >= 1 and <= 5 or 32;
+            var value = Math.Round(valueDecimal, isFlatStat ? 0 : 3);
+            var signed = FormatSigned(value);
+            var plain = FormatNumber(value);
 
-            switch (abilityType)
+            var (type, displayText) = abilityType switch
             {
-                case 1:
-                    effect.Type = "Speed Stat";
-                    effect.Value = Math.Round(valueDecimal, 0);
-                    effect.DisplayText = $"Speed +{effect.Value}";
-                    break;
-                case 2:
-                    effect.Type = "Stamina Stat";
-                    effect.Value = Math.Round(valueDecimal, 0);
-                    effect.DisplayText = $"Stamina +{effect.Value}";
-                    break;
-                case 3:
-                    effect.Type = "Power Stat";
-                    effect.Value = Math.Round(valueDecimal, 0);
-                    effect.DisplayText = $"Power +{effect.Value}";
-                    break;
-                case 4:
-                    effect.Type = "Guts Stat";
-                    effect.Value = Math.Round(valueDecimal, 0);
-                    effect.DisplayText = $"Guts +{effect.Value}";
-                    break;
-                case 5:
-                    effect.Type = "Intelligence Stat";
-                    effect.Value = Math.Round(valueDecimal, 0);
-                    effect.DisplayText = $"Intelligence +{effect.Value}";
-                    break;
-                case 9:
-                    effect.Type = "Stamina Recovery";
-                    effect.Value = Math.Round(valueDecimal, 3);
-                    effect.DisplayText = $"Stamina Recovery +{effect.Value}";
-                    break;
-                case 27:
-                    effect.Type = "Target Speed";
-                    effect.Value = Math.Round(valueDecimal, 3);
-                    effect.DisplayText = $"Target Speed +{effect.Value}";
-                    break;
-                case 31:
-                    effect.Type = "Acceleration";
-                    effect.Value = Math.Round(valueDecimal, 3);
-                    effect.DisplayText = $"Acceleration +{effect.Value}";
-                    break;
-                default:
-                    effect.Type = $"Type{abilityType}";
-                    effect.Value = Math.Round(valueDecimal, 3);
-                    effect.DisplayText = "";
-                    break;
-            }
+                1 => ("Speed Stat", $"Speed {signed}"),
+                2 => ("Stamina Stat", $"Stamina {signed}"),
+                3 => ("Power Stat", $"Power {signed}"),
+                4 => ("Guts Stat", $"Guts {signed}"),
+                5 => ("Intelligence Stat", $"Intelligence {signed}"),
+                // Becomes a runaway front-runner (value is always 0)
+                6 => ("Runaway", "Runaway"),
+                // Vision distance; negative values narrow other runners' view
+                8 => ("Field of View", $"Field of View {signed}"),
+                9 => ("Stamina Recovery", $"Stamina Recovery {signed}"),
+                // Multiplier on start delay: below 1 is a faster start, above 1 is slower
+                10 => ("Start Reaction Time", $"Start Reaction Time ×{plain}"),
+                // Extends how long rushed runners take to calm down
+                13 => ("Rushed Duration", $"Rushed Duration {signed}"),
+                // Sets start delay to a fixed value in seconds (natural range is 0 to 0.1)
+                14 => ("Fixed Start Reaction Time", $"Start Reaction Time set to {plain}s"),
+                // Direct change to current speed (e.g. losing steam, intimidation)
+                21 => ("Current Speed", $"Current Speed {signed}"),
+                // Current speed boost that decays naturally ("surge ahead")
+                22 => ("Current Speed Surge", $"Current Speed Surge {signed}"),
+                27 => ("Target Speed", $"Target Speed {signed}"),
+                // Lane movement speed ("navigation")
+                28 => ("Lane Change Speed", $"Lane Change Speed {signed}"),
+                // Chance of becoming rushed
+                29 => ("Rushed Chance", $"Rushed Chance {signed}"),
+                31 => ("Acceleration", $"Acceleration {signed}"),
+                32 => ("All Stats Up", $"All Stats {signed}"),
+                // Moves out to avoid being boxed in; the value's unit isn't known
+                35 => ("Avoid Being Surrounded", "Avoid Being Surrounded"),
+                // Activates N random rare (gold) skills regardless of their conditions
+                37 => ("Activate Rare Skills", $"Activate {plain} Rare Skill{(value == 1 ? "" : "s")}"),
+                // Racing Carnival event bonuses; stored values are placeholders, and the real
+                // percentages are filled into the description at runtime
+                501 or 502 or 503 => ("Racing Carnival Bonus", "Racing Carnival Bonus"),
+                _ => ($"Type{abilityType}", ""),
+            };
 
-            return effect;
+            return new SkillEffect
+            {
+                Type = type,
+                Value = value,
+                DisplayText = displayText,
+            };
+        }
+
+        private static string FormatNumber(decimal value) =>
+            value.ToString(CultureInfo.InvariantCulture);
+
+        private static string FormatSigned(decimal value) =>
+            value < 0 ? FormatNumber(value) : $"+{FormatNumber(value)}";
+
+        private static int? ReadNullableInt(MySqlDataReader reader, string column)
+        {
+            var ordinal = reader.GetOrdinal(column);
+            return reader.IsDBNull(ordinal) ? null : reader.GetInt32(ordinal);
         }
 
         private void AddEffectIfValid(

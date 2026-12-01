@@ -51,9 +51,56 @@ curl -X GET "http://localhost:5000/api/TerumiSimpleSkillData/200162" -H "accept:
 
 **Fields Explained:**
 - `skillCategory`: Human-readable category (Passive, Active, Debuff, Recovery, Unique, Acceleration)
-- `effects`: Array of parsed effects with type, numeric value, and display text
+- `effects`: Array of parsed effects with type, numeric value, and display text (see [Effect Types](#effect-types))
 - `effectSummary`: Concatenated string of all effects (e.g., "Power +40 | Speed +20")
 - `needSkillPoint`: Skill points required to learn (from `single_mode_skill_need_point` table)
+- `evolvedFromSkillId` / `evolutionCardId` / `evolutionNeedRank`: Set only on evolution skills (IDs like `100101111`), otherwise `null`. See [Evolution Skills](#evolution-skills).
+
+#### Effect Types
+`effects[].type` is mapped from `skill_data.ability_type_*`. `value` is the raw value ÷ 10000. Stat types are rounded to whole numbers; everything else keeps 3 decimal places.
+
+| ability_type | `type` | Example `displayText` | Notes |
+|---|---|---|---|
+| 1–5 | Speed / Stamina / Power / Guts / Intelligence Stat | `Speed +60` | Negative values are stat debuffs |
+| 6 | Runaway | `Runaway` | Becomes a runaway front-runner |
+| 8 | Field of View | `Field of View +15` | Negative values narrow other runners' view |
+| 9 | Stamina Recovery | `Stamina Recovery +0.035` | |
+| 10 | Start Reaction Time | `Start Reaction Time ×0.4` | Multiplier on start delay: below 1 is a faster start, above 1 is slower (Gatekept ×1.5) |
+| 13 | Rushed Duration | `Rushed Duration +5` | Applied to other runners |
+| 14 | Fixed Start Reaction Time | `Start Reaction Time set to 0.085s` | Sets start delay (natural range 0–0.1s) |
+| 21 | Current Speed | `Current Speed -0.05` | Direct current-speed change |
+| 22 | Current Speed Surge | `Current Speed Surge +0.35` | Current-speed boost that decays naturally ("surge ahead") |
+| 27 | Target Speed | `Target Speed +0.35` | |
+| 28 | Lane Change Speed | `Lane Change Speed +0.035` | "Navigation" in skill descriptions |
+| 29 | Rushed Chance | `Rushed Chance -3` | |
+| 31 | Acceleration | `Acceleration +0.4` | |
+| 32 | All Stats Up | `All Stats +10` | |
+| 35 | Avoid Being Surrounded | `Avoid Being Surrounded` | Value's unit unknown |
+| 37 | Activate Rare Skills | `Activate 2 Rare Skills` | Activates random gold skills regardless of conditions |
+| 501–503 | Racing Carnival Bonus | `Racing Carnival Bonus` | Event-only; stored values are placeholders |
+
+Any new type not in this table appears as `Type{n}` with an empty `displayText`.
+
+### Evolution Skills
+Evolution ("evo") skills are character-card-specific upgrades of a card's potential skills. Their IDs follow `{cardId}{slot}11` (e.g. `100101111` = card `100101`, slot 1), but don't rely on that pattern; use these fields instead:
+
+| Endpoint | Field | Meaning |
+|---|---|---|
+| `TerumiSimpleSkillData` | `evolvedFromSkillId` | The skill it evolves from (e.g. `201351` Gourmand) |
+| `TerumiSimpleSkillData` | `evolutionCardId` | The card that owns this evolution; matches `TerumiCharacterData.cardId` |
+| `TerumiSimpleSkillData` | `evolutionNeedRank` | Potential level that unlocks it (3 or 5) |
+| `TerumiCharacterData` | `evolutionSkills` | `[{ skillId, baseSkillId, needRank }]` for that card |
+
+Example: Special Week `[Special Dreamer]` (card `100101`):
+```json
+"evolutionSkills": [
+  { "skillId": 100101111, "baseSkillId": 201351, "needRank": 3 },
+  { "skillId": 100101211, "baseSkillId": 200511, "needRank": 5 }
+]
+```
+→ Gourmand evolves into Gluttonous Ruler at Potential Lv 3; In Body and Mind evolves into Accelerating to My Dreams! at Potential Lv 5.
+
+**Data source:** `skill_upgrade_description` gives the evolved skill, the card, and the unlocking rank. It has no base-skill column. The base is the card's potential skill unlocked at the same rank (`available_skill_set.need_rank = skill_upgrade_description.rank`), which gives exactly one match for every evo skill. `skill_data.group_id` does **not** link base and evolved skills.
 
 ### TerumiCasualUmaData
 Casual/"fun facts" data per playable Uma Musume, intended for a non-mechanics character tab: outfits, casual wear, songs, Valentine's gifts, and Legend Race trophies.

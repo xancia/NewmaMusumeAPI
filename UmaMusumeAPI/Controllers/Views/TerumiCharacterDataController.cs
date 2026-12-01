@@ -85,7 +85,10 @@ namespace UmaMusumeAPI.Controllers.Views
                         ',',
                         IFNULL((SELECT GROUP_CONCAT(DISTINCT ass.skill_id ORDER BY ass.skill_id SEPARATOR ',') FROM available_skill_set ass WHERE ass.available_skill_set_id = card.available_skill_set_id), '')
                     )) as SkillIds,
-                    IFNULL((SELECT GROUP_CONCAT(DISTINCT CONCAT(ass.skill_id, ':', ass.need_rank) ORDER BY ass.need_rank, ass.skill_id SEPARATOR ',') FROM available_skill_set ass WHERE ass.available_skill_set_id = card.available_skill_set_id), '') as PotentialSkills
+                    IFNULL((SELECT GROUP_CONCAT(DISTINCT CONCAT(ass.skill_id, ':', ass.need_rank) ORDER BY ass.need_rank, ass.skill_id SEPARATOR ',') FROM available_skill_set ass WHERE ass.available_skill_set_id = card.available_skill_set_id), '') as PotentialSkills,
+
+                    -- Evolution skills as evoSkillId:baseSkillId:rank. The base is the potential skill unlocked at the same rank.
+                    IFNULL((SELECT GROUP_CONCAT(CONCAT(sud.skill_id, ':', IFNULL(ass.skill_id, ''), ':', sud.`rank`) ORDER BY sud.`rank`, sud.skill_id SEPARATOR ',') FROM skill_upgrade_description sud LEFT JOIN available_skill_set ass ON ass.available_skill_set_id = card.available_skill_set_id AND ass.need_rank = sud.`rank` WHERE sud.card_id = card.id), '') as EvolutionSkills
                     
                 FROM card_data card
                 LEFT JOIN chara_data cd ON card.chara_id = cd.id
@@ -294,6 +297,13 @@ namespace UmaMusumeAPI.Controllers.Views
                                         : ParsePotentialSkills(
                                             reader.GetString(reader.GetOrdinal("PotentialSkills"))
                                         ),
+                                    EvolutionSkills = reader.IsDBNull(
+                                        reader.GetOrdinal("EvolutionSkills")
+                                    )
+                                        ? new List<TerumiEvolutionSkill>()
+                                        : ParseEvolutionSkills(
+                                            reader.GetString(reader.GetOrdinal("EvolutionSkills"))
+                                        ),
                                 }
                             );
                         }
@@ -367,7 +377,10 @@ namespace UmaMusumeAPI.Controllers.Views
                         ',',
                         IFNULL((SELECT GROUP_CONCAT(DISTINCT ass.skill_id ORDER BY ass.skill_id SEPARATOR ',') FROM available_skill_set ass WHERE ass.available_skill_set_id = card.available_skill_set_id), '')
                     )) as SkillIds,
-                    IFNULL((SELECT GROUP_CONCAT(DISTINCT CONCAT(ass.skill_id, ':', ass.need_rank) ORDER BY ass.need_rank, ass.skill_id SEPARATOR ',') FROM available_skill_set ass WHERE ass.available_skill_set_id = card.available_skill_set_id), '') as PotentialSkills
+                    IFNULL((SELECT GROUP_CONCAT(DISTINCT CONCAT(ass.skill_id, ':', ass.need_rank) ORDER BY ass.need_rank, ass.skill_id SEPARATOR ',') FROM available_skill_set ass WHERE ass.available_skill_set_id = card.available_skill_set_id), '') as PotentialSkills,
+
+                    -- Evolution skills as evoSkillId:baseSkillId:rank. The base is the potential skill unlocked at the same rank.
+                    IFNULL((SELECT GROUP_CONCAT(CONCAT(sud.skill_id, ':', IFNULL(ass.skill_id, ''), ':', sud.`rank`) ORDER BY sud.`rank`, sud.skill_id SEPARATOR ',') FROM skill_upgrade_description sud LEFT JOIN available_skill_set ass ON ass.available_skill_set_id = card.available_skill_set_id AND ass.need_rank = sud.`rank` WHERE sud.card_id = card.id), '') as EvolutionSkills
                     
                 FROM chara_data cd
                 LEFT JOIN text_data t_name ON t_name.`index` = cd.id AND t_name.category = 6
@@ -545,6 +558,13 @@ namespace UmaMusumeAPI.Controllers.Views
                                     : ParsePotentialSkills(
                                         reader.GetString(reader.GetOrdinal("PotentialSkills"))
                                     ),
+                                EvolutionSkills = reader.IsDBNull(
+                                    reader.GetOrdinal("EvolutionSkills")
+                                )
+                                    ? new List<TerumiEvolutionSkill>()
+                                    : ParseEvolutionSkills(
+                                        reader.GetString(reader.GetOrdinal("EvolutionSkills"))
+                                    ),
                             };
                         }
                     }
@@ -596,6 +616,48 @@ namespace UmaMusumeAPI.Controllers.Views
                     continue;
 
                 result.Add(new TerumiPotentialSkill { SkillId = skillId, NeedRank = needRank });
+            }
+
+            return result;
+        }
+
+        // Parses "evoSkillId:baseSkillId:rank,..." (baseSkillId may be empty if no potential
+        // skill exists at that rank).
+        private List<TerumiEvolutionSkill> ParseEvolutionSkills(string evolutionSkills)
+        {
+            var result = new List<TerumiEvolutionSkill>();
+
+            if (string.IsNullOrEmpty(evolutionSkills))
+                return result;
+
+            var seen = new HashSet<int>();
+
+            foreach (var entry in evolutionSkills.Split(','))
+            {
+                var parts = entry.Split(':');
+
+                if (
+                    parts.Length != 3
+                    || !int.TryParse(parts[0], out var skillId)
+                    || !int.TryParse(parts[2], out var needRank)
+                )
+                {
+                    continue;
+                }
+
+                if (!seen.Add(skillId))
+                    continue;
+
+                result.Add(
+                    new TerumiEvolutionSkill
+                    {
+                        SkillId = skillId,
+                        BaseSkillId = int.TryParse(parts[1], out var baseSkillId)
+                            ? baseSkillId
+                            : null,
+                        NeedRank = needRank,
+                    }
+                );
             }
 
             return result;
