@@ -6288,6 +6288,30 @@
     "type": 4
   },
   {
+    "id": 2025401,
+    "name": "Creeping Pressure",
+    "description": "A Spark that gives a skill hint for \"Creeping Pressure\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025402,
+    "name": "Creeping Pressure",
+    "description": "A Spark that gives a skill hint for \"Creeping Pressure\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025403,
+    "name": "Creeping Pressure",
+    "description": "A Spark that gives a skill hint for \"Creeping Pressure\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
     "id": 2025501,
     "name": "High Speed",
     "description": "A Spark that gives a skill hint for \"High Speed\".",
@@ -9859,6 +9883,30 @@
     "id": 10780103,
     "name": "Sunny Breeze",
     "description": "A Spark that increases the max values of Speed, Guts, and Wit. Gives a skill hint for \"Sunny Breeze\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10850101,
+    "name": "Ever Supreme",
+    "description": "A Spark that increases max Power value and max Wit value. Gives a skill hint for \"Ever Supreme\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10850102,
+    "name": "Ever Supreme",
+    "description": "A Spark that increases max Power value and max Wit value. Gives a skill hint for \"Ever Supreme\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10850103,
+    "name": "Ever Supreme",
+    "description": "A Spark that increases max Power value and max Wit value. Gives a skill hint for \"Ever Supreme\".",
     "rarity": 3,
     "grade": 2,
     "type": 3
