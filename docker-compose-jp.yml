@@ -19,6 +19,8 @@ services:
       - ./UmaMusumeAPI/SqlScripts/AddMissingColumns.sql:/docker-entrypoint-initdb.d/05-add-missing-columns.sql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      # The first run creates hundreds of tables before MariaDB accepts TCP connections.
+      start_period: 5m
       interval: 10s
       timeout: 5s
       retries: 5
@@ -43,7 +45,8 @@ services:
       - |
         pip install pymysql -q
         python3 << 'PYEOF'
-        import sqlite3, pymysql, os, sys, time
+        import sqlite3, pymysql, os, shutil, sys, time
+        from collections import Counter
 
         host=os.environ["DB_HOST"]; user=os.environ["DB_USER"]
         pw=os.environ["DB_PASSWORD"]; db=os.environ["DB_NAME"]
@@ -58,11 +61,16 @@ services:
                 print(f"Waiting... ({i+1}/30): {e}"); time.sleep(3)
         if not conn: sys.exit("ERROR: Could not connect.")
 
-        sq = sqlite3.connect(mdb)
+        # Keep SQLite reads and file locking off the Windows bind mount.
+        shutil.copyfile(mdb, "/tmp/master.mdb")
+        sq = sqlite3.connect("/tmp/master.mdb")
         sq.row_factory = sqlite3.Row
         sqc = sq.cursor()
         myc = conn.cursor()
         myc.execute("SET FOREIGN_KEY_CHECKS=0")
+        myc.execute("SELECT DISTINCT TABLE_NAME FROM information_schema.STATISTICS "
+                    "WHERE TABLE_SCHEMA = DATABASE() AND NON_UNIQUE = 0")
+        keyed_tables = {row[0] for row in myc.fetchall()}
 
         sqc.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")
         tables = [r[0] for r in sqc.fetchall()]
@@ -98,11 +106,17 @@ services:
             ph = ",".join(["%s"] * len(common_cols))
             data = [tuple(r) for r in rows]
             try:
+                # INSERT IGNORE cannot prevent duplicates on retries without a unique key.
+                if table not in keyed_tables:
+                    myc.execute(f"SELECT {col_list} FROM `{table}`")
+                    data = list((Counter(data) - Counter(myc.fetchall())).elements())
+                inserted = 0
                 for i in range(0, len(data), 1000):
                     myc.executemany(f"INSERT IGNORE INTO `{table}` ({col_list}) VALUES ({ph})", data[i:i+1000])
+                    inserted += myc.rowcount
                     conn.commit()
-                print(f"  {table}: {len(data)} rows")
-                total += len(data)
+                print(f"  {table}: {inserted} rows")
+                total += inserted
             except Exception as e:
                 conn.rollback()
                 print(f"  {table}: ERROR - {e}")
