@@ -11005,6 +11005,68 @@
     "legendRaceTrophies": []
   },
   {
+    "charaId": 1083,
+    "charaName": "Symboli Kris S",
+    "outfits": [
+      {
+        "cardId": 108301,
+        "cardTitle": "[Onyx Soldier]",
+        "dressId": 108301,
+        "dressName": "Onyx Soldier",
+        "dressDescription": "Symboli Kris S's special outfit."
+      }
+    ],
+    "casualOutfits": [],
+    "songs": [
+      {
+        "musicId": 1060,
+        "title": "Dramatic Journey",
+        "credits": "Lyrics: Erica Masaki\\nMusic: Tetsuya Uchida (Cygames), Atsuki Okuma (Arte Refact)\\nArrangement: Atsuki Okuma (Arte Refact)\\nFanfare Music / Arrangement: Shunsuke Takizawa (TRYTONELABO)",
+        "description": "A heroic song that symbolizes a brighter future. We set sail in search of but one treasure—our dreams! An unknown ocean awaits us!",
+        "isSoloSong": false,
+        "allCharasSong": false,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2026-12-01T22:00:00"
+      },
+      {
+        "musicId": 1001,
+        "title": "Umapyoi Legend",
+        "credits": "Lyrics / Music / Arrangement: Akihiro Honda (Cygames)",
+        "description": "A high-energy song perfect for the URA Finals. Let me hear you shout! Umapyoi! ♪ Umapyoi! ♪",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T15:00:00"
+      },
+      {
+        "musicId": 1006,
+        "title": "Make Debut!",
+        "credits": "Lyrics: Shun Aratame\\nMusic: Shun Aratame\\nArrangement: Shun Aratame, Yuya Hirosawa",
+        "description": "The first song sung by Umamusume after their debut. Echo forth! Fanfare!",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T15:00:00"
+      },
+      {
+        "musicId": 1054,
+        "title": "Ms. Victoria",
+        "credits": "Lyrics: Erica Masaki\\nMusic / Arrangement: Shota Horie",
+        "description": "A passionate song celebrating the racer's hard-earned victory. May her cries be forever etched into history.",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 9,
+        "releasedAt": "2026-07-20T22:00:00"
+      }
+    ],
+    "valentineGifts": [],
+    "legendRaceTrophies": []
+  },
+  {
     "charaId": 1085,
     "charaName": "Daiichi Ruby",
     "outfits": [

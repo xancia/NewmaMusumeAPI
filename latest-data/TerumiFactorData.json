@@ -6336,6 +6336,30 @@
     "type": 4
   },
   {
+    "id": 2025601,
+    "name": "Locked On",
+    "description": "A Spark that gives a skill hint for \"Locked On\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025602,
+    "name": "Locked On",
+    "description": "A Spark that gives a skill hint for \"Locked On\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025603,
+    "name": "Locked On",
+    "description": "A Spark that gives a skill hint for \"Locked On\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
     "id": 2100101,
     "name": "Ignited Spirit SPD",
     "description": "A Spark that gives a skill hint for \"Ignited Spirit SPD\".",
@@ -9883,6 +9907,30 @@
     "id": 10780103,
     "name": "Sunny Breeze",
     "description": "A Spark that increases the max values of Speed, Guts, and Wit. Gives a skill hint for \"Sunny Breeze\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10830101,
+    "name": "Mission: Triumph",
+    "description": "A Spark that increases max Stamina value and max Power value. Gives a skill hint for \"Mission: Triumph\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10830102,
+    "name": "Mission: Triumph",
+    "description": "A Spark that increases max Stamina value and max Power value. Gives a skill hint for \"Mission: Triumph\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10830103,
+    "name": "Mission: Triumph",
+    "description": "A Spark that increases max Stamina value and max Power value. Gives a skill hint for \"Mission: Triumph\".",
     "rarity": 3,
     "grade": 2,
     "type": 3

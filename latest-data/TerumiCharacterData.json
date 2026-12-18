@@ -9120,6 +9120,86 @@
     ]
   },
   {
+    "charaId": 1083,
+    "charaName": "Symboli Kris S",
+    "voiceActor": "Meiku Harukawa",
+    "cardId": 108301,
+    "cardTitle": "[Onyx Soldier]",
+    "supportCardId": 10082,
+    "startDate": "2026-12-20T22:00:00",
+    "baseSpeed": 104,
+    "baseStamina": 117,
+    "basePower": 125,
+    "baseGuts": 102,
+    "baseWisdom": 102,
+    "talentSpeed": 0,
+    "talentStamina": 15,
+    "talentPower": 15,
+    "talentGuts": 0,
+    "talentWisdom": 0,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "G",
+    "aptitudeShort": "G",
+    "aptitudeMile": "E",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "A",
+    "aptitudeRunner": "G",
+    "aptitudeLeader": "A",
+    "aptitudeBetweener": "A",
+    "aptitudeChaser": "D",
+    "birthYear": 1999,
+    "birthMonth": 1,
+    "birthDay": 21,
+    "sex": 1,
+    "height": 2,
+    "bust": 3,
+    "charaCategory": 0,
+    "uraObjectives": 1083,
+    "skillIds": "100831,200042,200592,201692,202421,202422,202561,202562",
+    "potentialSkills": [
+      {
+        "skillId": 200042,
+        "needRank": 0
+      },
+      {
+        "skillId": 202422,
+        "needRank": 0
+      },
+      {
+        "skillId": 202562,
+        "needRank": 0
+      },
+      {
+        "skillId": 201692,
+        "needRank": 2
+      },
+      {
+        "skillId": 202421,
+        "needRank": 3
+      },
+      {
+        "skillId": 200592,
+        "needRank": 4
+      },
+      {
+        "skillId": 202561,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 108301111,
+        "baseSkillId": 202421,
+        "needRank": 3
+      },
+      {
+        "skillId": 108301211,
+        "baseSkillId": 202561,
+        "needRank": 5
+      }
+    ]
+  },
+  {
     "charaId": 1085,
     "charaName": "Daiichi Ruby",
     "voiceActor": "Karin Isobe",
