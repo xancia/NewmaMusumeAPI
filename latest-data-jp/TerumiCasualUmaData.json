@@ -16461,6 +16461,13 @@
         "trophyId": 1201002,
         "rewardDressId": 106701,
         "rewardDressName": "Natural Brilliance"
+      },
+      {
+        "raceInstanceId": 1204901,
+        "raceName": "有馬記念 HARD",
+        "trophyId": 1204901,
+        "rewardDressId": 106702,
+        "rewardDressName": "シュヴァリエ・ブル"
       }
     ]
   },
@@ -16725,6 +16732,13 @@
         "trophyId": 1201001,
         "rewardDressId": 106801,
         "rewardDressName": "錦上・大判御輿"
+      },
+      {
+        "raceInstanceId": 1204902,
+        "raceName": "有馬記念 HARD",
+        "trophyId": 1204902,
+        "rewardDressId": 106802,
+        "rewardDressName": "結願のしまい華"
       }
     ]
   },
@@ -24524,6 +24538,13 @@
         "dressId": 111101,
         "dressName": "Inherited Hope",
         "dressDescription": "エアメサイアの特別衣装"
+      },
+      {
+        "cardId": 111102,
+        "cardTitle": "[ソアー・ウィズ・ドリームズ]",
+        "dressId": 111146,
+        "dressName": "ソアー・ウィズ・ドリームズ",
+        "dressDescription": "エアメサイアの特別衣装"
       }
     ],
     "casualOutfits": [
@@ -26020,6 +26041,13 @@
         "cardTitle": "[Chevalier fidèle]",
         "dressId": 112101,
         "dressName": "Chevalier fidèle",
+        "dressDescription": "デュランダルの特別衣装"
+      },
+      {
+        "cardId": 112102,
+        "cardTitle": "[Décoration sacrée]",
+        "dressId": 112146,
+        "dressName": "Décoration sacrée",
         "dressDescription": "デュランダルの特別衣装"
       }
     ],
