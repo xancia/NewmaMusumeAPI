@@ -1,0 +1,90 @@
+"""Exercise the push and bot-commit comparisons without contacting GitHub."""
+
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import refresh_data as refresh
+from refresh_data import git
+
+
+class RefreshTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(temp.name)
+        git("init", "-q")
+        git("config", "user.name", "Data tests")
+        git("config", "user.email", "test@example.invalid")
+        git("config", "commit.gpgsign", "false")
+        git("remote", "add", "origin", ".")
+        self.cards = Path("latest-data/TerumiCharacterData.json")
+        self.jp = Path("latest-data-jp/TerumiSupportCardData.json")
+        self.cards.parent.mkdir()
+        self.jp.parent.mkdir()
+        self.cards.write_text('[{"cardId":1},{"cardId":2}]')
+        self.jp.write_text('[{"supportCardId":1}]')
+        git("add", ".")
+        git("commit", "-qm", "before")
+        self.before = git("rev-parse", "HEAD")
+
+    def run_push(self, export=None):
+        git("add", ".")
+        git("commit", "-qm", "input")
+        env = {"BEFORE": self.before, "MODE": "push", "GITHUB_OUTPUT": "output"}
+        with patch.dict(os.environ, env), patch.object(refresh, "export", side_effect=export) as mock:
+            refresh.main()
+        outputs = dict(line.split("=", 1) for line in Path("output").read_text().splitlines())
+        return json.loads(outputs["targets"]), json.loads(outputs["files"]), mock
+
+    def test_global_export_with_same_data(self):
+        refresh.GLOBAL_DB.parent.mkdir()
+        refresh.GLOBAL_DB.touch()
+        targets, _, mock = self.run_push()
+        mock.assert_called_once_with(jp=False)
+        self.assertEqual(targets, [])
+
+    def test_combined_direct_change_and_bot_export(self):
+        self.cards.write_text('[{"cardId":1},{"cardId":2,"name":"new"}]')
+        refresh.JP_DB.parent.mkdir()
+        refresh.JP_DB.touch()
+
+        def do_export(jp):
+            self.assertTrue(jp)
+            self.jp.write_text('[{"supportCardId":1},{"supportCardId":2}]')
+            git("add", self.jp)
+
+        targets, files, _ = self.run_push(do_export)
+        self.assertEqual(targets, ["umaguide", "drafter", "umaguide-jp"])
+        self.assertEqual(files, {"global": [self.cards.name], "jp": [self.jp.name]})
+
+    def test_unchanged_rows_and_unmapped_jp_files(self):
+        self.cards.write_text('[ { "cardId": 2 }, { "cardId": 1 } ]')
+        Path("latest-data-jp/TerumiFactorData.json").write_text('[{"id":1}]')
+        targets, _, mock = self.run_push()
+        mock.assert_not_called()
+        self.assertEqual(targets, [])
+
+    def test_jp_only(self):
+        self.jp.write_text('[{"supportCardId":1},{"supportCardId":2}]')
+        targets, _, mock = self.run_push()
+        mock.assert_not_called()
+        self.assertEqual(targets, ["umaguide-jp"])
+
+    def test_lost_ids_fail_closed(self):
+        self.cards.write_text('[{"cardId":1}]')
+        with self.assertRaisesRegex(ValueError, "lost existing IDs"):
+            self.run_push()
+
+    def test_invalid_or_duplicate_records(self):
+        for raw in [b"[]", b"{}", b"invalid", b'[{"cardId":1},{"cardId":1}]']:
+            with self.assertRaises(ValueError):
+                refresh.records(self.cards, raw)
+
+
+if __name__ == "__main__":
+    unittest.main()

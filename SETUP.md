@@ -1,13 +1,68 @@
 # Setup Guide
 
-## Prerequisites
+## Routine updates with GitHub Actions
+
+The public repository tracks `global/master.mdb` and `JP/master.mdb` as binary files.
+Only publish snapshots you intend to make public. Use the exact path casing on Linux.
+
+### Global
+
+1. On `main`, run `git pull --ff-only` to include the last automated export.
+2. Replace `global/master.mdb` with the new game file.
+3. Commit and push the database.
+
+```bash
+git add global/master.mdb
+git commit -m "Update Global master.mdb"
+git push
+```
+
+GitHub Actions runs Docker and the exporter. No local build or database reset is needed.
+
+### JP
+
+The [data workflow](.github/workflows/update-dependents.yml) checks
+[y3nly's JP mirror](https://github.com/y3nly/UmaMusumeMetaMasterMDB/blob/master/master/master.mdb)
+roughly every three days at 02:27 UTC. The schedule restarts on the first of each month.
+The initial snapshot is from
+[December 4, 2026](https://github.com/y3nly/UmaMusumeMetaMasterMDB/commit/81f783f26884dbb7a1a6d35f0f662218e58e3801).
+The mirror can lag behind the game. Unchanged blobs skip the import. A different blob must
+match GitHub's blob ID, pass SQLite and language checks and have a banner date at least
+as recent as the tracked file. The workflow commits a validated database even if the
+exported JSON is unchanged.
+
+To check immediately, select **Actions → Refresh game data and update dependents → Run workflow**
+on `main` with `sync-jp`. You can also push a new `JP/master.mdb` directly.
+The `global`, `jp` and `both` options rebuild from tracked files without downloading a snapshot.
+
+### What gets published
+
+- Each changed database gets a fresh MariaDB import. Actions waits for the loader to finish and
+  checks all eight endpoints before committing changes to `latest-data/` or `latest-data-jp/`.
+  Failed exports, duplicate IDs and missing existing character, skill or support card IDs stop publication.
+- The same run checks the final JSON against the state before the push, including directly
+  committed JSON and the bot's own exports. Formatting, object key order, top-level row
+  order and file deletions alone do not trigger downstream updates.
+- Global changes go to UmaGuide (`dev`) and UmaDrafter (`main`). Global exports also refresh
+  UmaGuide voice lines. Home conversations require game assets and a manual additive merge.
+- JP changes go to a separate UmaGuide PR. Characters, skills and support cards get raw
+  `JPOriginal` backups and translated `JP` files. Races and casual data use `JP` files only.
+  Factors and succession data stay in the API repo. UmaDrafter maintains its own JP roster.
+- PRs need review. Check the UmaGuide job summary for missing translations, release metadata
+  and images. Use **Re-run failed jobs** to retry a downstream failure with the same data.
+
+The export job requests `contents: write` and needs permission to push to `main`. The two
+existing repository secrets `UMAGUIDE_REPO_TOKEN` and `DRAFTER_REPO_TOKEN` need contents and
+pull request access in their respective repositories. No mirror secret is needed.
+
+## Local development prerequisites
 
 - [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - [Docker](https://www.docker.com/products/docker-desktop)
 - Python 3 (only needed for `export_data.py`)
 - `master.mdb` game data files:
-  - Global version: place in `Global/master.mdb`
-  - JP version: place in `JP/master.mdb`
+  - Global version: `global/master.mdb`
+  - JP version: `JP/master.mdb`
 
 ---
 
@@ -17,7 +72,7 @@ The API requires a MariaDB instance populated with data from `master.mdb`.
 
 ### Global Database (port 3306)
 
-Place the Global `master.mdb` in the `Global/` folder, then:
+With the Global `master.mdb` in the `global/` folder, run:
 
 ```bash
 docker compose up -d
@@ -102,6 +157,8 @@ The API will be available at:
 ---
 
 ## 4. Export Data to JSON
+
+Wait for the loader to report `Done.` before exporting locally.
 
 ### Global Data
 

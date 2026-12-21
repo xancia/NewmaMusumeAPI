@@ -390,8 +390,10 @@ FodyWeavers.xsd
 # Project include(s)
 !NuGet.config
 
-# Uma related stuff
+# Only the two game databases are published.
 master.mdb
+!/global/master.mdb
+!/JP/master.mdb
 
 # core crashes
 core.[0-9]*

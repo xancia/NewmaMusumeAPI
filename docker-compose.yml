@@ -11,7 +11,7 @@ services:
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     volumes:
       - umamusume-db-data:/var/lib/mysql
-      - ./Global/master.mdb:/data/master.mdb:ro
+      - ./global/master.mdb:/data/master.mdb:ro
       - ./UmaMusumeAPI/SqlScripts/TableCreation.sql:/docker-entrypoint-initdb.d/01-tables.sql
       - ./UmaMusumeAPI/SqlScripts/Functions/FROM_UNIXTIME_SECONDS.sql:/docker-entrypoint-initdb.d/02-functions.sql
       - ./UmaMusumeAPI/SqlScripts/ViewCreation.sql:/docker-entrypoint-initdb.d/03-views.sql
@@ -38,10 +38,10 @@ services:
       DB_NAME: umamusume
       MDB_PATH: /data/master.mdb
     volumes:
-      - ./Global/master.mdb:/data/master.mdb:ro
+      - ./global/master.mdb:/data/master.mdb:ro
     command:
       - sh
-      - -c
+      - -ec
       - |
         pip install pymysql -q
         python3 << 'PYEOF'
@@ -64,6 +64,8 @@ services:
         # Keep SQLite reads and file locking off the Windows bind mount.
         shutil.copyfile(mdb, "/tmp/master.mdb")
         sq = sqlite3.connect("/tmp/master.mdb")
+        if sq.execute("PRAGMA quick_check").fetchone() != ("ok",):
+            sys.exit("ERROR: master.mdb failed the SQLite integrity check.")
         sq.row_factory = sqlite3.Row
         sqc = sq.cursor()
         myc = conn.cursor()
@@ -89,7 +91,9 @@ services:
             # get columns from mariadb, skip table if it doesn't exist
             try:
                 myc.execute(f"SHOW COLUMNS FROM `{table}`")
-            except Exception:
+            except pymysql.err.ProgrammingError as e:
+                if e.args[0] != 1146:  # Table doesn't exist
+                    raise
                 print(f"  {table}: SKIP (not in MariaDB schema)")
                 continue
             my_cols = {row[0] for row in myc.fetchall()}
@@ -119,7 +123,7 @@ services:
                 total += inserted
             except Exception as e:
                 conn.rollback()
-                print(f"  {table}: ERROR - {e}")
+                raise RuntimeError(f"Failed to import {table}") from e
 
         myc.execute("SET FOREIGN_KEY_CHECKS=1")
         conn.commit()

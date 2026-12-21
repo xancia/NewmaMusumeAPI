@@ -1,71 +1,122 @@
-name: Update Dependent Repos with JSONs
+name: Refresh game data and update dependents
 
 on:
   push:
     branches: [main]
     paths:
-      - "latest-data/**"
+      - global/master.mdb
+      - JP/master.mdb
+      - latest-data/*.json
+      - latest-data-jp/*.json
+  schedule:
+    - cron: "27 2 */3 * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Check the JP mirror, or rebuild from the tracked databases
+        type: choice
+        options: [sync-jp, global, jp, both]
+        default: sync-jp
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-data-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  update-umaguide:
+  prepare:
+    if: github.ref == 'refs/heads/main' && !github.event.deleted
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+      targets: ${{ steps.refresh.outputs.targets }}
+      files: ${{ steps.refresh.outputs.files }}
+      exported_global: ${{ steps.refresh.outputs.exported_global }}
     steps:
-      - name: Checkout API repo
-        uses: actions/checkout@v4
-        with:
-          path: api
+      - uses: actions/checkout@v6
+      - name: Import changed databases and compare exports
+        id: refresh
+        env:
+          MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'sync-jp' || 'push') }}
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/refresh_data.py
 
-      - name: Checkout umaguide
-        uses: actions/checkout@v4
-        with:
-          repository: SayaDuck/umaguide
-          token: ${{ secrets.UMAGUIDE_REPO_TOKEN }}
-          path: umaguide
-
-      - name: Copy JSONs to umaguide
+      # Pushes made with GITHUB_TOKEN don't trigger another push workflow.
+      # Give the PR jobs this exact revision, including our own changes.
+      - name: Publish validated data
+        id: commit
         run: |
-          mkdir -p umaguide/docs/.vitepress/theme/data
-          cp -r api/latest-data/*.json umaguide/docs/.vitepress/theme/data/
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: refresh game data"
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Open PR on umaguide
-        uses: peter-evans/create-pull-request@v6
-        with:
-          token: ${{ secrets.UMAGUIDE_REPO_TOKEN }}
-          path: umaguide
-          commit-message: "chore: update JSON data from API repo"
-          branch: chore/update-json-data
-          base: dev
-          title: "chore: update JSON data from API repo"
-          body: "Automated update of JSON data files from NewmaMusumeAPI."
-
-  update-drafter:
+  update:
+    needs: prepare
+    if: needs.prepare.outputs.targets != '[]'
+    name: Update ${{ matrix.target }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.prepare.outputs.targets) }}
+    env:
+      BASE: ${{ matrix.target == 'drafter' && 'main' || 'dev' }}
+      BRANCH: ${{ matrix.target == 'umaguide-jp' && 'chore/update-json-data-jp' || 'chore/update-json-data' }}
+      TOKEN_NAME: ${{ matrix.target == 'drafter' && 'DRAFTER_REPO_TOKEN' || 'UMAGUIDE_REPO_TOKEN' }}
     steps:
-      - name: Checkout API repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
+          ref: ${{ needs.prepare.outputs.revision }}
           path: api
+          persist-credentials: false
 
-      - name: Checkout UmaDrafter
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          repository: xancia/UmaDrafter
-          token: ${{ secrets.DRAFTER_REPO_TOKEN }}
-          path: uma-drafter
+          repository: ${{ matrix.target == 'drafter' && 'xancia/UmaDrafter' || 'SayaDuck/umaguide' }}
+          ref: ${{ env.BASE }}
+          token: ${{ secrets[env.TOKEN_NAME] }}
+          path: downstream
+          persist-credentials: false
 
-      - name: Copy JSONs to UmaDrafter
+      - name: Include any unmerged files from the existing data PR
+        working-directory: downstream
+        env:
+          GH_TOKEN: ${{ secrets[env.TOKEN_NAME] }}
         run: |
-          mkdir -p uma-drafter/packages/shared/src/data/assets
-          cp -r api/latest-data/*.json uma-drafter/packages/shared/src/data/assets/
+          gh pr list --base "$BASE" --head "$BRANCH" --state open --json files \
+            --jq '.[].files[].path' > ../pending.txt
 
-      - name: Open PR on UmaDrafter
-        uses: peter-evans/create-pull-request@v6
+      - name: Prepare downstream files
+        id: sync
+        env:
+          TARGET: ${{ matrix.target }}
+          FILES: ${{ needs.prepare.outputs.files }}
+          EXPORTED_GLOBAL: ${{ needs.prepare.outputs.exported_global }}
+        run: |
+          python3 api/.github/scripts/sync_data.py
+          if [[ -n "$(git -C downstream status --porcelain)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update the data PR
+        if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
         with:
-          token: ${{ secrets.DRAFTER_REPO_TOKEN }}
-          path: uma-drafter
-          commit-message: "chore: update JSON data from API repo"
-          branch: chore/update-json-data
-          base: main
-          title: "chore: update JSON data from API repo"
-          body: "Automated update of JSON data files from NewmaMusumeAPI."
+          token: ${{ secrets[env.TOKEN_NAME] }}
+          path: downstream
+          branch: ${{ env.BRANCH }}
+          base: ${{ env.BASE }}
+          commit-message: "chore: refresh ${{ matrix.target == 'umaguide-jp' && 'JP' || 'Global' }} game data"
+          title: "chore: refresh ${{ matrix.target == 'umaguide-jp' && 'JP' || 'Global' }} game data"
+          body: "Generated from [NewmaMusumeAPI](https://github.com/xancia/NewmaMusumeAPI/commit/${{ needs.prepare.outputs.revision }})."
