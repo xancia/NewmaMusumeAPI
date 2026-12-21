@@ -107,7 +107,7 @@ namespace UmaMusumeAPI.Controllers.Views
                     ri.time as Time
                 FROM race_instance ri
                 WHERE ri.date > 0
-                ORDER BY ri.race_id, ri.date";
+                ORDER BY ri.race_id, ri.date, ri.id";
 
             await using (var connection2 = new MySqlConnection(_connectionString))
             {

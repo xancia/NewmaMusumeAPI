@@ -108,6 +108,11 @@ def records(path, raw):
         return rows
     if not isinstance(rows, list) or not rows:
         raise ValueError(f"Expected a nonempty array in {path}")
+    if path.stem == "TerumiRaceData":
+        # Older exports can list same-day instances in any order. Compare by ID
+        # without changing the chronological order in the published JSON.
+        for race in rows:
+            race["schedules"].sort(key=lambda entry: entry["instanceId"])
     indexed = {row[key]: row for row in rows}
     if len(indexed) != len(rows):
         raise ValueError(f"Duplicate {key} in {path}")

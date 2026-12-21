@@ -28,6 +28,12 @@ class RefreshTests(unittest.TestCase):
         self.jp.parent.mkdir()
         self.cards.write_text('[{"cardId":1},{"cardId":2}]')
         self.jp.write_text('[{"supportCardId":1}]')
+        self.races = Path("latest-data/TerumiRaceData.json")
+        self.schedules = [
+            {"instanceId": 593503, "month": 5, "day": 26, "time": 2},
+            {"instanceId": 593501, "month": 5, "day": 26, "time": 2},
+        ]
+        self.races.write_text(json.dumps([{"raceId": 5935, "schedules": self.schedules}]))
         git("add", ".")
         git("commit", "-qm", "before")
         self.before = git("rev-parse", "HEAD")
@@ -74,6 +80,19 @@ class RefreshTests(unittest.TestCase):
         targets, _, mock = self.run_push()
         mock.assert_not_called()
         self.assertEqual(targets, ["umaguide-jp"])
+
+    def test_reordered_race_schedules_do_not_publish(self):
+        self.races.write_text(json.dumps([{"raceId": 5935, "schedules": self.schedules[::-1]}]))
+        targets, files, _ = self.run_push()
+        self.assertEqual(targets, [])
+        self.assertEqual(files["global"], [])
+
+    def test_changed_race_time_still_publishes(self):
+        self.schedules[0]["time"] = 3
+        self.races.write_text(json.dumps([{"raceId": 5935, "schedules": self.schedules[::-1]}]))
+        targets, files, _ = self.run_push()
+        self.assertEqual(targets, ["umaguide", "drafter"])
+        self.assertEqual(files["global"], [self.races.name])
 
     def test_lost_ids_fail_closed(self):
         self.cards.write_text('[{"cardId":1}]')
