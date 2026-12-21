@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 
+from jp_releases import update_releases
 from refresh_data import GUIDE_JP, ROSTER, records
 
 
@@ -30,6 +31,7 @@ def copy_data(source, dest):
 
 
 def update_jp(files, pending):
+    """Refresh changed and pending JP files, then derive metadata from the final roster."""
     source = API / "latest-data-jp"
     dest = GUIDE / "JP"
     translate = set()
@@ -58,6 +60,13 @@ def update_jp(files, pending):
             if records(raw, raw.read_bytes()).keys() != records(raw, working.read_bytes()).keys():
                 raise ValueError(f"Translation changed the IDs in {working}")
 
+    # The bot rebuilds its branch from dev, including on a later skills-only update.
+    if translate & {"TerumiCharacterData", "TerumiSupportCardData"} or pending & {
+        "releaseorder.ts", "supportreleaseorder.ts", "jpumas.json"
+    }:
+        return update_releases(GUIDE, API / "JP/master.mdb")
+    return []
+
 
 def update_voices():
     path = GUIDE / "CharacterVoiceLinesData.json"
@@ -79,7 +88,11 @@ def main():
     files = json.loads(os.environ["FILES"])
     pending = {Path(p).name for p in Path("pending.txt").read_text().splitlines()}
     if target == "umaguide-jp":
-        update_jp(files["jp"], pending)
+        notes = update_jp(files["jp"], pending)
+        if notes:
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+                print("review<<END_REVIEW", "### JP release review", *notes, "END_REVIEW",
+                      sep="\n", file=output)
         return
 
     dest = GUIDE if target == "umaguide" else DRAFTER

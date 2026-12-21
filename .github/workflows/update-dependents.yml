@@ -119,4 +119,7 @@ jobs:
           base: ${{ env.BASE }}
           commit-message: "chore: refresh ${{ matrix.target == 'umaguide-jp' && 'JP' || 'Global' }} game data"
           title: "chore: refresh ${{ matrix.target == 'umaguide-jp' && 'JP' || 'Global' }} game data"
-          body: "Generated from [NewmaMusumeAPI](https://github.com/xancia/NewmaMusumeAPI/commit/${{ needs.prepare.outputs.revision }})."
+          body: |
+            Generated from [NewmaMusumeAPI](https://github.com/xancia/NewmaMusumeAPI/commit/${{ needs.prepare.outputs.revision }}).
+
+            ${{ steps.sync.outputs.review }}

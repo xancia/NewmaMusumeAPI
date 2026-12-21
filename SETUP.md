@@ -48,12 +48,30 @@ The `global`, `jp` and `both` options rebuild from tracked files without downloa
 - JP changes go to a separate UmaGuide PR. Characters, skills and support cards get raw
   `JPOriginal` backups and translated `JP` files. Races and casual data use `JP` files only.
   Factors and succession data stay in the API repo. UmaDrafter maintains its own JP roster.
+- When JP characters or support cards change, that PR also fills missing entries in
+  `releaseorder.ts`, `supportreleaseorder.ts` (SSRs only) and `jpumas.json`. The updater uses
+  the exported roster, the first JP pickup date for outfits and the JP start date for
+  support cards, including event rewards. Existing entries retain their labels and order.
+  The PR body lists alternate outfits, missing translations and uncertain dates for review.
 - PRs need review. Check the UmaGuide job summary for missing translations, release metadata
   and images. Use **Re-run failed jobs** to retry a downstream failure with the same data.
 
 The export job requests `contents: write` and needs permission to push to `main`. The two
 existing repository secrets `UMAGUIDE_REPO_TOKEN` and `DRAFTER_REPO_TOKEN` need contents and
 pull request access in their respective repositories. No mirror secret is needed.
+
+### Fill gaps in an existing UmaGuide checkout
+
+To backfill release metadata without waiting for the next roster change, run the following
+from the API checkout that matches the site's JP data. Python 3.10+ is sufficient.
+
+```bash
+python .github/scripts/jp_releases.py --guide /path/to/umaguide
+```
+
+The script reads the site's JP originals and `dictJP.json` and uses `JP/master.mdb` by default.
+Pass `--mdb /path/to/master.mdb` for a different snapshot. Review the three files and the
+printed IDs before committing. This command does not export data or open a PR.
 
 ## Local development prerequisites
 
