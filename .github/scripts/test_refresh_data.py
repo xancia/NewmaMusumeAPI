@@ -75,11 +75,34 @@ class RefreshTests(unittest.TestCase):
         mock.assert_not_called()
         self.assertEqual(targets, [])
 
-    def test_jp_only(self):
+    def test_jp_supports_only_update_guide(self):
         self.jp.write_text('[{"supportCardId":1},{"supportCardId":2}]')
         targets, _, mock = self.run_push()
         mock.assert_not_called()
         self.assertEqual(targets, ["umaguide-jp"])
+
+    def test_jp_skills_update_both_jp_branches(self):
+        skills = self.jp.with_name("TerumiSimpleSkillData.json")
+        skills.write_text('[{"skillId":1}]')
+        targets, files, _ = self.run_push()
+        self.assertEqual(targets, ["umaguide-jp", "drafter-jp"])
+        self.assertEqual(files, {"global": [], "jp": [skills.name]})
+
+    def test_global_and_jp_characters_get_independent_prs(self):
+        self.cards.write_text('[{"cardId":1},{"cardId":2},{"cardId":3}]')
+        self.jp.with_name(self.cards.name).write_text('[{"cardId":1}]')
+        targets, files, _ = self.run_push()
+        self.assertEqual(targets, ["umaguide", "drafter", "umaguide-jp", "drafter-jp"])
+        self.assertEqual(files, {"global": [self.cards.name], "jp": [self.cards.name]})
+
+    def test_manual_drafter_backfill_uses_tracked_exports(self):
+        env = {"MODE": "drafter-jp", "BEFORE": "", "GITHUB_OUTPUT": "output"}
+        with patch.dict(os.environ, env), patch.object(refresh, "export") as export, \
+                patch.object(refresh, "sync_jp") as mirror:
+            refresh.main()
+        export.assert_not_called()
+        mirror.assert_not_called()
+        self.assertIn('targets=["drafter-jp"]', Path("output").read_text().splitlines())
 
     def test_reordered_race_schedules_do_not_publish(self):
         self.races.write_text(json.dumps([{"raceId": 5935, "schedules": self.schedules[::-1]}]))

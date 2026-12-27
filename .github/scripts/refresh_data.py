@@ -25,6 +25,7 @@ ROW_KEYS = {
 }
 ROSTER = {"TerumiCharacterData", "TerumiSimpleSkillData", "TerumiSupportCardData"}
 GUIDE_JP = ROSTER | {"TerumiCasualUmaData", "TerumiRaceData"}
+DRAFTER_JP = {"TerumiCharacterData", "TerumiSimpleSkillData"}
 
 
 def git(*args):
@@ -164,6 +165,8 @@ def main():
         targets.extend(["umaguide", "drafter"])
     if updates["jp"]:
         targets.append("umaguide-jp")
+    if mode == "drafter-jp" or any(Path(name).stem in DRAFTER_JP for name in updates["jp"]):
+        targets.append("drafter-jp")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print(f"targets={json.dumps(targets)}", file=output)
         print(f"files={json.dumps(updates)}", file=output)

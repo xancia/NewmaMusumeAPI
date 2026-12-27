@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 
+from drafter_jp import update_drafter_jp
 from jp_releases import update_releases
 from refresh_data import GUIDE_JP, ROSTER, records
 
@@ -83,16 +84,24 @@ def update_voices():
         raise ValueError("Voice lines decreased. Check the Global database.")
 
 
+def write_review(notes):
+    if notes:
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+            print("review<<END_REVIEW", "### JP release review", *notes, "END_REVIEW",
+                  sep="\n", file=output)
+
+
 def main():
     target = os.environ["TARGET"]
+    if target == "drafter-jp":
+        # Rebuild the complete pair, including any unmerged changes from a prior run.
+        write_review(update_drafter_jp(API, REPO, Path("guide")))
+        return
+
     files = json.loads(os.environ["FILES"])
     pending = {Path(p).name for p in Path("pending.txt").read_text().splitlines()}
     if target == "umaguide-jp":
-        notes = update_jp(files["jp"], pending)
-        if notes:
-            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
-                print("review<<END_REVIEW", "### JP release review", *notes, "END_REVIEW",
-                      sep="\n", file=output)
+        write_review(update_jp(files["jp"], pending))
         return
 
     dest = GUIDE if target == "umaguide" else DRAFTER

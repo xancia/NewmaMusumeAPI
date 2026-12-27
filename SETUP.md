@@ -34,6 +34,8 @@ exported JSON is unchanged.
 To check immediately, select **Actions → Refresh game data and update dependents → Run workflow**
 on `main` with `sync-jp`. You can also push a new `JP/master.mdb` directly.
 The `global`, `jp` and `both` options rebuild from tracked files without downloading a snapshot.
+Use **`drafter-jp`** to catch up UmaDrafter from the committed JP exports, including after
+adding translations to UmaGuide. This mode skips the mirror, Docker and all other PRs.
 
 ### What gets published
 
@@ -45,9 +47,9 @@ The `global`, `jp` and `both` options rebuild from tracked files without downloa
   order and file deletions alone do not trigger downstream updates.
 - Global changes go to UmaGuide (`dev`) and UmaDrafter (`main`). Global exports also refresh
   UmaGuide voice lines. Home conversations require game assets and a manual additive merge.
-- JP changes go to a separate UmaGuide PR. Characters, skills and support cards get raw
+- UmaGuide gets a separate JP PR. Characters, skills and support cards get raw
   `JPOriginal` backups and translated `JP` files. Races and casual data use `JP` files only.
-  Factors and succession data stay in the API repo. UmaDrafter maintains its own JP roster.
+  JP factors and succession data stay in the API repo.
 - When JP characters or support cards change, that PR also fills missing entries in
   `releaseorder.ts`, `supportreleaseorder.ts` (SSRs only) and `jpumas.json`. The updater uses
   the exported roster, the first JP pickup date for outfits and the JP start date for
@@ -56,9 +58,32 @@ The `global`, `jp` and `both` options rebuild from tracked files without downloa
 - PRs need review. Check the UmaGuide job summary for missing translations, release metadata
   and images. Use **Re-run failed jobs** to retry a downstream failure with the same data.
 
+### UmaDrafter JP
+
+When JP characters or skills change, the workflow opens or updates
+`chore/update-json-data-jp` against `xancia/UmaDrafter:main`. Each run rebuilds both files in
+`packages/shared/src/data/assets/JP/` together so a skills-only change keeps any pending
+character updates. The Global PR remains separate.
+
+- The API supplies JP gameplay data. Shared cards use Drafter's Global names and titles.
+  Existing English JP labels and skill descriptions take precedence over new dictionary
+  entries. New rows and Japanese fallbacks use UmaGuide's `dev` dictionary, with Global
+  skill text and JP master character names as additional sources. Check untranslated IDs
+  in the PR before merging.
+- New playable outfits go into `releaseOrder.ts` by JP pickup date. Existing variants stay
+  intact. Review uncertain dates, seasonal tags and any missing portraits or character
+  icons. Check `iconMappings.ts` when the dress ID differs from the card ID.
+- Drafter's Node scripts regenerate `jpDisplayNames.json` from the original Japanese export
+  and `broadcastUmaProfiles.jp.generated.json` from the English JP files. When a new outfit
+  has a Latin-only title, the PR lists the ID and updates the fallback count in
+  `draftText.test.ts`. An unexpected fallback change for an existing card stops the job.
+  Missing broadcast skill icons are copied from UmaGuide if available. Unresolved icons,
+  missing skills and conflicting Global lookup data stop the PR.
+
 The export job requests `contents: write` and needs permission to push to `main`. The two
 existing repository secrets `UMAGUIDE_REPO_TOKEN` and `DRAFTER_REPO_TOKEN` need contents and
-pull request access in their respective repositories. No mirror secret is needed.
+pull request access in their respective repositories. The Drafter JP job uses both secrets
+and only reads UmaGuide. No mirror secret is needed.
 
 ### Fill gaps in an existing UmaGuide checkout
 
