@@ -10375,6 +10375,13 @@
         "dressId": 106901,
         "dressName": "Strength in Full Bloom",
         "dressDescription": "Sakura Chiyono O's special outfit."
+      },
+      {
+        "cardId": 106902,
+        "cardTitle": "[Fleur Enneigée]",
+        "dressId": 106920,
+        "dressName": "Fleur Enneigée",
+        "dressDescription": "Sakura Chiyono O's special outfit."
       }
     ],
     "casualOutfits": [],
@@ -10498,6 +10505,13 @@
         "cardTitle": "[Crystalline]",
         "dressId": 107101,
         "dressName": "Crystalline",
+        "dressDescription": "Mejiro Ardan's special outfit."
+      },
+      {
+        "cardId": 107102,
+        "cardTitle": "[Neige Émeraude]",
+        "dressId": 107120,
+        "dressName": "Neige Émeraude",
         "dressDescription": "Mejiro Ardan's special outfit."
       }
     ],

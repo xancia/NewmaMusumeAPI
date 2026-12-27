@@ -8800,6 +8800,86 @@
     ]
   },
   {
+    "charaId": 1069,
+    "charaName": "Sakura Chiyono O",
+    "voiceActor": "Ruriko Noguchi",
+    "cardId": 106902,
+    "cardTitle": "[Fleur Enneigée]",
+    "supportCardId": 10062,
+    "startDate": "2026-02-11T22:00:00",
+    "baseSpeed": 114,
+    "baseStamina": 102,
+    "basePower": 121,
+    "baseGuts": 100,
+    "baseWisdom": 113,
+    "talentSpeed": 8,
+    "talentStamina": 0,
+    "talentPower": 14,
+    "talentGuts": 0,
+    "talentWisdom": 8,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "G",
+    "aptitudeShort": "E",
+    "aptitudeMile": "A",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "E",
+    "aptitudeRunner": "B",
+    "aptitudeLeader": "A",
+    "aptitudeBetweener": "F",
+    "aptitudeChaser": "G",
+    "birthYear": 1985,
+    "birthMonth": 2,
+    "birthDay": 19,
+    "sex": 1,
+    "height": 1,
+    "bust": 1,
+    "charaCategory": 0,
+    "uraObjectives": 1069,
+    "skillIds": "110691,200361,200362,200682,200732,201322,202091,202092",
+    "potentialSkills": [
+      {
+        "skillId": 200362,
+        "needRank": 0
+      },
+      {
+        "skillId": 200682,
+        "needRank": 0
+      },
+      {
+        "skillId": 202092,
+        "needRank": 0
+      },
+      {
+        "skillId": 200732,
+        "needRank": 2
+      },
+      {
+        "skillId": 200361,
+        "needRank": 3
+      },
+      {
+        "skillId": 201322,
+        "needRank": 4
+      },
+      {
+        "skillId": 202091,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 106902111,
+        "baseSkillId": 200361,
+        "needRank": 3
+      },
+      {
+        "skillId": 106902211,
+        "baseSkillId": 202091,
+        "needRank": 5
+      }
+    ]
+  },
+  {
     "charaId": 1071,
     "charaName": "Mejiro Ardan",
     "voiceActor": "Saya Aizawa",
@@ -8875,6 +8955,86 @@
       {
         "skillId": 107101211,
         "baseSkillId": 201701,
+        "needRank": 5
+      }
+    ]
+  },
+  {
+    "charaId": 1071,
+    "charaName": "Mejiro Ardan",
+    "voiceActor": "Saya Aizawa",
+    "cardId": 107102,
+    "cardTitle": "[Neige Émeraude]",
+    "supportCardId": 10069,
+    "startDate": "2026-02-25T22:00:00",
+    "baseSpeed": 116,
+    "baseStamina": 116,
+    "basePower": 94,
+    "baseGuts": 103,
+    "baseWisdom": 121,
+    "talentSpeed": 8,
+    "talentStamina": 8,
+    "talentPower": 0,
+    "talentGuts": 0,
+    "talentWisdom": 14,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "F",
+    "aptitudeShort": "E",
+    "aptitudeMile": "B",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "D",
+    "aptitudeRunner": "C",
+    "aptitudeLeader": "A",
+    "aptitudeBetweener": "D",
+    "aptitudeChaser": "G",
+    "birthYear": 1985,
+    "birthMonth": 3,
+    "birthDay": 28,
+    "sex": 1,
+    "height": 1,
+    "bust": 3,
+    "charaCategory": 0,
+    "uraObjectives": 1071,
+    "skillIds": "110711,200032,200471,200472,201102,201103,201322,201902",
+    "potentialSkills": [
+      {
+        "skillId": 200032,
+        "needRank": 0
+      },
+      {
+        "skillId": 201102,
+        "needRank": 0
+      },
+      {
+        "skillId": 201902,
+        "needRank": 0
+      },
+      {
+        "skillId": 200472,
+        "needRank": 2
+      },
+      {
+        "skillId": 200471,
+        "needRank": 3
+      },
+      {
+        "skillId": 201322,
+        "needRank": 4
+      },
+      {
+        "skillId": 201103,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 107102111,
+        "baseSkillId": 200471,
+        "needRank": 3
+      },
+      {
+        "skillId": 107102211,
+        "baseSkillId": 201103,
         "needRank": 5
       }
     ]

@@ -6360,6 +6360,30 @@
     "type": 4
   },
   {
+    "id": 2025801,
+    "name": "Undistracted",
+    "description": "A Spark that gives a skill hint for \"Undistracted\".",
+    "rarity": 1,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025802,
+    "name": "Undistracted",
+    "description": "A Spark that gives a skill hint for \"Undistracted\".",
+    "rarity": 2,
+    "grade": 1,
+    "type": 4
+  },
+  {
+    "id": 2025803,
+    "name": "Undistracted",
+    "description": "A Spark that gives a skill hint for \"Undistracted\".",
+    "rarity": 3,
+    "grade": 1,
+    "type": 4
+  },
+  {
     "id": 2100101,
     "name": "Ignited Spirit SPD",
     "description": "A Spark that gives a skill hint for \"Ignited Spirit SPD\".",
@@ -9816,6 +9840,30 @@
     "type": 3
   },
   {
+    "id": 10690201,
+    "name": "Watch! Me! BLOOM!",
+    "description": "A Spark that increases the max values of Speed, Power, and Wit. Gives a skill hint for \"Watch! Me! BLOOM!\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10690202,
+    "name": "Watch! Me! BLOOM!",
+    "description": "A Spark that increases the max values of Speed, Power, and Wit. Gives a skill hint for \"Watch! Me! BLOOM!\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10690203,
+    "name": "Watch! Me! BLOOM!",
+    "description": "A Spark that increases the max values of Speed, Power, and Wit. Gives a skill hint for \"Watch! Me! BLOOM!\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
     "id": 10710101,
     "name": "A Lifelong Dream, A Moment's Flight",
     "description": "A Spark that increases max Speed value and max Wit value. Gives a skill hint for \"A Lifelong Dream, A Moment's Flight\".",
@@ -9835,6 +9883,30 @@
     "id": 10710103,
     "name": "A Lifelong Dream, A Moment's Flight",
     "description": "A Spark that increases max Speed value and max Wit value. Gives a skill hint for \"A Lifelong Dream, A Moment's Flight\".",
+    "rarity": 3,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10710201,
+    "name": "Danser le Présent",
+    "description": "A Spark that increases the max values of Speed, Stamina, and Wit. Gives a skill hint for \"Danser le Présent\".",
+    "rarity": 1,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10710202,
+    "name": "Danser le Présent",
+    "description": "A Spark that increases the max values of Speed, Stamina, and Wit. Gives a skill hint for \"Danser le Présent\".",
+    "rarity": 2,
+    "grade": 2,
+    "type": 3
+  },
+  {
+    "id": 10710203,
+    "name": "Danser le Présent",
+    "description": "A Spark that increases the max values of Speed, Stamina, and Wit. Gives a skill hint for \"Danser le Présent\".",
     "rarity": 3,
     "grade": 2,
     "type": 3
