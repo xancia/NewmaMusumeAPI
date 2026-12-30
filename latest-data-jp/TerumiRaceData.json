@@ -9964,6 +9964,38 @@
     "schedules": []
   },
   {
+    "raceId": 6503,
+    "raceName": "チャンピオンズミーティング CLASSIC",
+    "grade": 100,
+    "gradeName": "G1",
+    "distance": 2400,
+    "distanceCategory": "Middle",
+    "ground": 1,
+    "groundName": "Turf",
+    "turn": 2,
+    "turnName": "Left",
+    "trackId": 10006,
+    "trackName": "東京",
+    "entryNum": 9,
+    "schedules": []
+  },
+  {
+    "raceId": 6504,
+    "raceName": "チャンピオンズミーティング CLASSIC 決勝",
+    "grade": 100,
+    "gradeName": "G1",
+    "distance": 2400,
+    "distanceCategory": "Middle",
+    "ground": 1,
+    "groundName": "Turf",
+    "turn": 2,
+    "turnName": "Left",
+    "trackId": 10006,
+    "trackName": "東京",
+    "entryNum": 9,
+    "schedules": []
+  },
+  {
     "raceId": 7009,
     "raceName": "朝日杯フューチュリティステークス",
     "grade": 100,

@@ -20866,6 +20866,13 @@
         "dressId": 109001,
         "dressName": "Le beau sommet",
         "dressDescription": "ヴィルシーナの特別衣装"
+      },
+      {
+        "cardId": 109002,
+        "cardTitle": "[青藍なるアネモネ]",
+        "dressId": 109010,
+        "dressName": "青藍なるアネモネ",
+        "dressDescription": "ヴィルシーナの特別衣装"
       }
     ],
     "casualOutfits": [
@@ -25508,6 +25515,13 @@
         "cardTitle": "[ドラマティック・チュチュ]",
         "dressId": 111701,
         "dressName": "ドラマティック・チュチュ",
+        "dressDescription": "ウインバリアシオンの特別衣装"
+      },
+      {
+        "cardId": 111702,
+        "cardTitle": "[レゾルート・スワン]",
+        "dressId": 111710,
+        "dressName": "レゾルート・スワン",
         "dressDescription": "ウインバリアシオンの特別衣装"
       }
     ],

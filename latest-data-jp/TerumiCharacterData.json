@@ -16112,6 +16112,11 @@
         "skillId": 108401211,
         "baseSkillId": 202651,
         "needRank": 5
+      },
+      {
+        "skillId": 108401221,
+        "baseSkillId": 202651,
+        "needRank": 5
       }
     ]
   },
@@ -17076,6 +17081,86 @@
       {
         "skillId": 109001211,
         "baseSkillId": 201602,
+        "needRank": 5
+      }
+    ]
+  },
+  {
+    "charaId": 1090,
+    "charaName": "ヴィルシーナ",
+    "voiceActor": "奥野香耶",
+    "cardId": 109002,
+    "cardTitle": "[青藍なるアネモネ]",
+    "supportCardId": 10097,
+    "startDate": "2025-05-12T03:00:00",
+    "baseSpeed": 121,
+    "baseStamina": 105,
+    "basePower": 95,
+    "baseGuts": 114,
+    "baseWisdom": 115,
+    "talentSpeed": 0,
+    "talentStamina": 0,
+    "talentPower": 14,
+    "talentGuts": 8,
+    "talentWisdom": 8,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "G",
+    "aptitudeShort": "D",
+    "aptitudeMile": "A",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "G",
+    "aptitudeRunner": "A",
+    "aptitudeLeader": "A",
+    "aptitudeBetweener": "E",
+    "aptitudeChaser": "G",
+    "birthYear": 2009,
+    "birthMonth": 3,
+    "birthDay": 5,
+    "sex": 2,
+    "height": 1,
+    "bust": 3,
+    "charaCategory": 0,
+    "uraObjectives": 1090,
+    "skillIds": "110901,200461,200462,201631,202172,203032,204051,204052",
+    "potentialSkills": [
+      {
+        "skillId": 200462,
+        "needRank": 0
+      },
+      {
+        "skillId": 202172,
+        "needRank": 0
+      },
+      {
+        "skillId": 204052,
+        "needRank": 0
+      },
+      {
+        "skillId": 203032,
+        "needRank": 2
+      },
+      {
+        "skillId": 200461,
+        "needRank": 3
+      },
+      {
+        "skillId": 201631,
+        "needRank": 4
+      },
+      {
+        "skillId": 204051,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 109002111,
+        "baseSkillId": 200461,
+        "needRank": 3
+      },
+      {
+        "skillId": 109002211,
+        "baseSkillId": 204051,
         "needRank": 5
       }
     ]
@@ -20581,6 +20666,86 @@
       {
         "skillId": 111701211,
         "baseSkillId": 202721,
+        "needRank": 5
+      }
+    ]
+  },
+  {
+    "charaId": 1117,
+    "charaName": "ウインバリアシオン",
+    "voiceActor": "月城日花",
+    "cardId": 111702,
+    "cardTitle": "[レゾルート・スワン]",
+    "supportCardId": 10131,
+    "startDate": "2024-12-10T03:00:00",
+    "baseSpeed": 118,
+    "baseStamina": 99,
+    "basePower": 112,
+    "baseGuts": 115,
+    "baseWisdom": 106,
+    "talentSpeed": 0,
+    "talentStamina": 8,
+    "talentPower": 14,
+    "talentGuts": 8,
+    "talentWisdom": 0,
+    "aptitudeTurf": "A",
+    "aptitudeDirt": "G",
+    "aptitudeShort": "G",
+    "aptitudeMile": "E",
+    "aptitudeMiddle": "A",
+    "aptitudeLong": "A",
+    "aptitudeRunner": "G",
+    "aptitudeLeader": "E",
+    "aptitudeBetweener": "A",
+    "aptitudeChaser": "A",
+    "birthYear": 2008,
+    "birthMonth": 4,
+    "birthDay": 10,
+    "sex": 1,
+    "height": 1,
+    "bust": 1,
+    "charaCategory": 0,
+    "uraObjectives": 1117,
+    "skillIds": "111171,200632,201631,202902,203251,203252,204951,204952",
+    "potentialSkills": [
+      {
+        "skillId": 200632,
+        "needRank": 0
+      },
+      {
+        "skillId": 203252,
+        "needRank": 0
+      },
+      {
+        "skillId": 204952,
+        "needRank": 0
+      },
+      {
+        "skillId": 202902,
+        "needRank": 2
+      },
+      {
+        "skillId": 203251,
+        "needRank": 3
+      },
+      {
+        "skillId": 201631,
+        "needRank": 4
+      },
+      {
+        "skillId": 204951,
+        "needRank": 5
+      }
+    ],
+    "evolutionSkills": [
+      {
+        "skillId": 111702111,
+        "baseSkillId": 203251,
+        "needRank": 3
+      },
+      {
+        "skillId": 111702211,
+        "baseSkillId": 204951,
         "needRank": 5
       }
     ]
