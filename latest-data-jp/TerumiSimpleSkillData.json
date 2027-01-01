@@ -6072,6 +6072,46 @@
     "evolutionNeedRank": null
   },
   {
+    "skillId": 101521,
+    "rarity": 5,
+    "gradeValue": 340,
+    "skillCategory": "Unique",
+    "tagId": "403",
+    "activationCondition": "phase==2&is_used_skill_id==205002",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Acceleration",
+        "value": 0.4,
+        "displayText": "Acceleration +0.4"
+      }
+    ],
+    "effectSummary": "Acceleration +0.4",
+    "iconId": 0,
+    "skillName": "一心一意",
+    "skillDesc": "中盤のコーナーで中団以降で競り合うと\\n終盤以降かつ最終コーナー後半以降に\\n加速力が上がる、「超集中」が発動して\\nいると条件を無視して終盤に発動する",
+    "needSkillPoint": 0,
+    "duration": 4,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 0,
+    "activationCondition2": "phase>=2&is_finalcorner_laterhalf==1@phase>=2&is_finalcorner==1&corner==0",
+    "precondition2": "phase==1&blocked_side_continuetime>=2&corner!=0&order_rate>=40",
+    "effects2": [
+      {
+        "type": "Acceleration",
+        "value": 0.4,
+        "displayText": "Acceleration +0.4"
+      }
+    ],
+    "effectSummary2": "Acceleration +0.4",
+    "duration2": 4,
+    "cooldownTime2": 500,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
     "skillId": 110011,
     "rarity": 5,
     "gradeValue": 340,
@@ -43287,6 +43327,176 @@
     "evolutionNeedRank": null
   },
   {
+    "skillId": 204981,
+    "rarity": 2,
+    "gradeValue": 508,
+    "skillCategory": "Lane Effect",
+    "tagId": "202/301/302/403",
+    "activationCondition": "distance_type==2&phase<=1&change_order_onetime>0&accumulatetime>=5@distance_type==2&phase<=1&blocked_side_continuetime>=2&accumulatetime>=5",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.35,
+        "displayText": "Current Speed Surge +0.35"
+      }
+    ],
+    "effectSummary": "Current Speed Surge +0.35",
+    "iconId": 0,
+    "skillName": "躍進の萌芽",
+    "skillDesc": "レース序盤または中盤に\\n追い抜かれるか競り合うと\\n前に出る＜マイル＞",
+    "needSkillPoint": 180,
+    "duration": 3,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
+    "skillId": 204982,
+    "rarity": 1,
+    "gradeValue": 217,
+    "skillCategory": "Lane Effect",
+    "tagId": "202/301/302/403",
+    "activationCondition": "distance_type==2&phase<=1&change_order_onetime>0&accumulatetime>=5@distance_type==2&phase<=1&blocked_side_continuetime>=2&accumulatetime>=5",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.15,
+        "displayText": "Current Speed Surge +0.15"
+      }
+    ],
+    "effectSummary": "Current Speed Surge +0.15",
+    "iconId": 0,
+    "skillName": "着実な一歩",
+    "skillDesc": "レース序盤または中盤に\\n追い抜かれるか競り合うと\\nわずかに前に出る＜マイル＞",
+    "needSkillPoint": 180,
+    "duration": 3,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
+    "skillId": 204991,
+    "rarity": 2,
+    "gradeValue": 508,
+    "skillCategory": "Speed Boost",
+    "tagId": "202/302/401",
+    "activationCondition": "distance_type==2&phase_corner_random==1",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Target Speed",
+        "value": 0.35,
+        "displayText": "Target Speed +0.35"
+      }
+    ],
+    "effectSummary": "Target Speed +0.35",
+    "iconId": 0,
+    "skillName": "積土成山",
+    "skillDesc": "レース中盤のコーナーのどこかで\\n速度が上がる＜マイル＞",
+    "needSkillPoint": 180,
+    "duration": 3,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
+    "skillId": 204992,
+    "rarity": 1,
+    "gradeValue": 217,
+    "skillCategory": "Speed Boost",
+    "tagId": "202/302/401",
+    "activationCondition": "distance_type==2&phase_corner_random==1",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Target Speed",
+        "value": 0.15,
+        "displayText": "Target Speed +0.15"
+      }
+    ],
+    "effectSummary": "Target Speed +0.15",
+    "iconId": 0,
+    "skillName": "研鑽の果て",
+    "skillDesc": "レース中盤のコーナーのどこかで\\n速度がわずかに上がる＜マイル＞",
+    "needSkillPoint": 180,
+    "duration": 3,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
+    "skillId": 205002,
+    "rarity": 1,
+    "gradeValue": 434,
+    "skillCategory": "Passive",
+    "tagId": "103/202/203/401/402/403/404/405/501/610",
+    "activationCondition": "running_style==3&ground_type==1&course_distance>=1600&course_distance<=2000",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "All Stats Up",
+        "value": 20,
+        "displayText": "All Stats +20"
+      }
+    ],
+    "effectSummary": "All Stats +20",
+    "iconId": 0,
+    "skillName": "超集中",
+    "skillDesc": "1600m～2000mのレースなら\\n全ての基礎能力がわずかに上がる\\n＜差し・芝＞",
+    "needSkillPoint": 280,
+    "duration": -0.0001,
+    "cooldownTime": 0,
+    "supportCardIds": "",
+    "activateLot": 0,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
     "skillId": 210011,
     "rarity": 2,
     "gradeValue": 633,
@@ -52613,6 +52823,40 @@
     "effectSummary2": "Current Speed Surge +0.15",
     "duration2": 2.4,
     "cooldownTime2": 500,
+    "evolvedFromSkillId": null,
+    "evolutionCardId": null,
+    "evolutionNeedRank": null
+  },
+  {
+    "skillId": 901521,
+    "rarity": 1,
+    "gradeValue": 180,
+    "skillCategory": "Unique",
+    "tagId": "403",
+    "activationCondition": "phase>=2&is_finalcorner_laterhalf==1@phase>=2&is_finalcorner==1&corner==0",
+    "precondition": "phase==1&blocked_side_continuetime>=2&corner!=0&order_rate>=40",
+    "effects": [
+      {
+        "type": "Acceleration",
+        "value": 0.2,
+        "displayText": "Acceleration +0.2"
+      }
+    ],
+    "effectSummary": "Acceleration +0.2",
+    "iconId": 0,
+    "skillName": "一心一意",
+    "skillDesc": "中盤のコーナーで中団以降で競り合うと\\n終盤以降かつ最終コーナー後半以降に\\n加速力がわずかに上がる",
+    "needSkillPoint": 200,
+    "duration": 2.4,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
     "evolvedFromSkillId": null,
     "evolutionCardId": null,
     "evolutionNeedRank": null
@@ -83971,6 +84215,120 @@
     "cooldownTime2": 500,
     "evolvedFromSkillId": 204691,
     "evolutionCardId": 114901,
+    "evolutionNeedRank": 5
+  },
+  {
+    "skillId": 115201111,
+    "rarity": 6,
+    "gradeValue": 633,
+    "skillCategory": "Lane Effect",
+    "tagId": "202/203/301/302/403",
+    "activationCondition": "phase<=1&change_order_onetime>0&accumulatetime>=5@phase<=1&blocked_side_continuetime>=2&accumulatetime>=5",
+    "precondition": "distance_type==2@distance_type==3",
+    "effects": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.35,
+        "displayText": "Current Speed Surge +0.35"
+      }
+    ],
+    "effectSummary": "Current Speed Surge +0.35",
+    "iconId": 0,
+    "skillName": "木の芽時の躍動",
+    "skillDesc": "レース序盤または中盤に追い抜かれるか\\n競り合うと前に出る、「超集中」が\\n発動していると、その後レース後半に\\n少し前に出る＜マイル/中距離＞",
+    "needSkillPoint": 0,
+    "duration": 3,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "is_activate_other_skill_detail==1&distance_rate>=50&is_used_skill_id==205002",
+    "precondition2": "",
+    "effects2": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.25,
+        "displayText": "Current Speed Surge +0.25"
+      }
+    ],
+    "effectSummary2": "Current Speed Surge +0.25",
+    "duration2": 3,
+    "cooldownTime2": 500,
+    "evolvedFromSkillId": 204981,
+    "evolutionCardId": 115201,
+    "evolutionNeedRank": 3
+  },
+  {
+    "skillId": 115201211,
+    "rarity": 6,
+    "gradeValue": 633,
+    "skillCategory": "Recovery",
+    "tagId": "202/302/403",
+    "activationCondition": "distance_type==2&phase_corner_random==1&is_used_skill_id==205002",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.45,
+        "displayText": "Current Speed Surge +0.45"
+      }
+    ],
+    "effectSummary": "Current Speed Surge +0.45",
+    "iconId": 0,
+    "skillName": "一念、傾注",
+    "skillDesc": "「超集中」が発動していると\\nレース中盤のコーナーのどこかで\\nしばらくの間すごく前に出る＜マイル＞",
+    "needSkillPoint": 0,
+    "duration": 4,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "",
+    "precondition2": "",
+    "effects2": [],
+    "effectSummary2": "",
+    "duration2": 0,
+    "cooldownTime2": 0,
+    "evolvedFromSkillId": 204991,
+    "evolutionCardId": 115201,
+    "evolutionNeedRank": 5
+  },
+  {
+    "skillId": 115201221,
+    "rarity": 6,
+    "gradeValue": 633,
+    "skillCategory": "Speed Boost",
+    "tagId": "203/303/403",
+    "activationCondition": "distance_type==3&is_finalcorner==1&corner!=0&is_used_skill_id==205002",
+    "precondition": "",
+    "effects": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.55,
+        "displayText": "Current Speed Surge +0.55"
+      }
+    ],
+    "effectSummary": "Current Speed Surge +0.55",
+    "iconId": 0,
+    "skillName": "坂を越え丘を越え、峰を越ゆ",
+    "skillDesc": "最終コーナーで前に出る\\n「超集中」が発動していると\\nものすごく前に出る＜中距離＞",
+    "needSkillPoint": 0,
+    "duration": 3,
+    "cooldownTime": 500,
+    "supportCardIds": "",
+    "activateLot": 1,
+    "activationCondition2": "distance_type==3&is_finalcorner==1&corner!=0",
+    "precondition2": "",
+    "effects2": [
+      {
+        "type": "Current Speed Surge",
+        "value": 0.35,
+        "displayText": "Current Speed Surge +0.35"
+      }
+    ],
+    "effectSummary2": "Current Speed Surge +0.35",
+    "duration2": 3,
+    "cooldownTime2": 500,
+    "evolvedFromSkillId": 204991,
+    "evolutionCardId": 115201,
     "evolutionNeedRank": 5
   }
 ]

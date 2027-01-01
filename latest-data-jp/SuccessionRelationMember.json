@@ -33225,6 +33225,11 @@
     "charaId": 1131
   },
   {
+    "id": 7109,
+    "relationType": 368,
+    "charaId": 1152
+  },
+  {
     "id": 7110,
     "relationType": 369,
     "charaId": 1132
@@ -37225,6 +37230,11 @@
     "charaId": 1086
   },
   {
+    "id": 8861,
+    "relationType": 3506,
+    "charaId": 1152
+  },
+  {
     "id": 8869,
     "relationType": 10622,
     "charaId": 1018
@@ -37595,9 +37605,19 @@
     "charaId": 1107
   },
   {
+    "id": 9067,
+    "relationType": 102,
+    "charaId": 1152
+  },
+  {
     "id": 9068,
     "relationType": 103,
     "charaId": 1149
+  },
+  {
+    "id": 9070,
+    "relationType": 201,
+    "charaId": 1152
   },
   {
     "id": 9073,
@@ -37615,9 +37635,19 @@
     "charaId": 1149
   },
   {
+    "id": 9090,
+    "relationType": 417,
+    "charaId": 1152
+  },
+  {
     "id": 9095,
     "relationType": 2009,
     "charaId": 1149
+  },
+  {
+    "id": 9097,
+    "relationType": 2013,
+    "charaId": 1152
   },
   {
     "id": 9101,
@@ -37633,6 +37663,11 @@
     "id": 9105,
     "relationType": 2235,
     "charaId": 1041
+  },
+  {
+    "id": 9106,
+    "relationType": 2236,
+    "charaId": 1152
   },
   {
     "id": 9107,
@@ -37655,6 +37690,11 @@
     "charaId": 1061
   },
   {
+    "id": 9116,
+    "relationType": 2601,
+    "charaId": 1152
+  },
+  {
     "id": 9119,
     "relationType": 2602,
     "charaId": 1149
@@ -37665,9 +37705,19 @@
     "charaId": 1149
   },
   {
+    "id": 9126,
+    "relationType": 2756,
+    "charaId": 1152
+  },
+  {
     "id": 9129,
     "relationType": 2811,
     "charaId": 1149
+  },
+  {
+    "id": 9132,
+    "relationType": 2838,
+    "charaId": 1152
   },
   {
     "id": 9133,
@@ -37680,6 +37730,11 @@
     "charaId": 1149
   },
   {
+    "id": 9146,
+    "relationType": 3002,
+    "charaId": 1152
+  },
+  {
     "id": 9147,
     "relationType": 3003,
     "charaId": 1149
@@ -37688,6 +37743,16 @@
     "id": 9151,
     "relationType": 3101,
     "charaId": 1149
+  },
+  {
+    "id": 9154,
+    "relationType": 3101,
+    "charaId": 1152
+  },
+  {
+    "id": 9162,
+    "relationType": 2516,
+    "charaId": 1152
   },
   {
     "id": 9166,
@@ -37700,9 +37765,34 @@
     "charaId": 1149
   },
   {
+    "id": 9170,
+    "relationType": 2511,
+    "charaId": 1152
+  },
+  {
+    "id": 9171,
+    "relationType": 2518,
+    "charaId": 1152
+  },
+  {
     "id": 9175,
     "relationType": 2517,
     "charaId": 1149
+  },
+  {
+    "id": 9176,
+    "relationType": 2535,
+    "charaId": 1152
+  },
+  {
+    "id": 9180,
+    "relationType": 2550,
+    "charaId": 1152
+  },
+  {
+    "id": 9183,
+    "relationType": 3203,
+    "charaId": 1152
   },
   {
     "id": 9185,
@@ -37718,6 +37808,11 @@
     "id": 9201,
     "relationType": 3509,
     "charaId": 1149
+  },
+  {
+    "id": 9202,
+    "relationType": 3509,
+    "charaId": 1152
   },
   {
     "id": 9206,
@@ -38615,6 +38710,11 @@
     "charaId": 1107
   },
   {
+    "id": 9637,
+    "relationType": 2412,
+    "charaId": 1152
+  },
+  {
     "id": 9650,
     "relationType": 2015,
     "charaId": 1129
@@ -39078,5 +39178,15 @@
     "id": 9901,
     "relationType": 2604,
     "charaId": 1075
+  },
+  {
+    "id": 9905,
+    "relationType": 2903,
+    "charaId": 1152
+  },
+  {
+    "id": 9906,
+    "relationType": 2604,
+    "charaId": 1152
   }
 ]

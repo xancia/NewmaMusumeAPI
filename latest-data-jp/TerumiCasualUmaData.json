@@ -28171,5 +28171,75 @@
     ],
     "valentineGifts": [],
     "legendRaceTrophies": []
+  },
+  {
+    "charaId": 1152,
+    "charaName": "モーリス",
+    "outfits": [
+      {
+        "cardId": 115201,
+        "cardTitle": "[Radiant Hero]",
+        "dressId": 115201,
+        "dressName": "Radiant Hero",
+        "dressDescription": "モーリスの特別衣装"
+      }
+    ],
+    "casualOutfits": [
+      {
+        "cardId": null,
+        "cardTitle": null,
+        "dressId": 901152,
+        "dressName": "私服（モーリス）",
+        "dressDescription": "モーリスの私服"
+      }
+    ],
+    "songs": [
+      {
+        "musicId": 1027,
+        "title": "本能スピード",
+        "credits": "作詞：うらん\\n作曲：濱田幹浩\\n編曲：AJURIKA",
+        "description": "心に誓ったのは『最速』の2文字！　限界のその先まで\\n駆け抜けたウマ娘たちが本能のままにシャウトする！",
+        "isSoloSong": false,
+        "allCharasSong": false,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T06:00:00"
+      },
+      {
+        "musicId": 1001,
+        "title": "うまぴょい伝説",
+        "credits": "作詞・作曲・編曲：本田晃弘 (Cygames)",
+        "description": "URAファイナルズを飾るハチャメチャに楽しい楽曲。\\nうまぴょい♪うまぴょい♪大盛り上がり間違いなし！",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T06:00:00"
+      },
+      {
+        "musicId": 1006,
+        "title": "Make debut!",
+        "credits": "作詞・作曲：新田目駿\\n編曲：新田目駿・廣澤優也",
+        "description": "デビューしたウマ娘たちに贈られる始まりの楽曲。\\n響けファンファーレ！　届けゴールまで！！",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 18,
+        "releasedAt": "2019-07-01T06:00:00"
+      },
+      {
+        "musicId": 1054,
+        "title": "Ms. VICTORIA",
+        "credits": "作詞：真崎エリカ\\n作曲・編曲：堀江晶太",
+        "description": "激しく、熱く、走り抜いた勝者をたたえる楽曲。\\n歴史に刻みつけられた勝ち鬨は、永久に燃ゆる余韻を残す。",
+        "isSoloSong": false,
+        "allCharasSong": true,
+        "hasLivePerformance": true,
+        "liveMemberCount": 9,
+        "releasedAt": "2022-10-19T03:00:00"
+      }
+    ],
+    "valentineGifts": [],
+    "legendRaceTrophies": []
   }
 ]
